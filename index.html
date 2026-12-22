@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BABA"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><title>BABA</title>
+<style>body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:17px -apple-system,system-ui,sans-serif;color:#1d2731;background:#fff}form{width:min(320px,86vw);display:grid;gap:14px}h1{margin:0;font-size:28px}input,button{font:inherit;padding:13px 14px;border-radius:12px;border:1px solid #cfd6de;box-sizing:border-box;width:100%}button{background:#b5577e;color:#fff;border:0;font-weight:600}p{margin:0;color:#7a2142;min-height:1.4em}</style></head>
+<body><form id="f" hidden><h1>BABA</h1><label for="p">Mot de passe</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" required><button id="b">Ouvrir</button><p id="m" role="alert"></p></form>
+<script>(async()=>{
+const K='baba_cle',f=document.getElementById('f'),m=document.getElementById('m'),b=document.getElementById('b');
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let d;try{d=await(await fetch('data.json')).json()}catch(e){f.hidden=false;b.disabled=true;m.textContent='Connexion nécessaire pour la première ouverture.';return}
+async function open(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(d.iv)},k,un(d.ct)));
+try{localStorage.setItem(K,btoa(String.fromCharCode(...raw)))}catch(e){}
+document.open();document.write(h);document.close()}
+let s=null;try{s=localStorage.getItem(K)}catch(e){}
+if(s){try{return await open(un(s))}catch(e){}}
+f.hidden=false;
+f.onsubmit=async e=>{e.preventDefault();b.disabled=true;m.textContent='';try{
+const q=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);
+const raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(d.salt),iterations:d.n},q,256));await open(raw)}catch(x){m.textContent='Mot de passe incorrect.';b.disabled=false}}
+})()</script></body></html>
