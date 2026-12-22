@@ -1,6 +1,7 @@
 /* Manette : clavier Bluetooth (mode K) ou manette de jeu, boutons à apprendre dans Réglages */
 (() => {
-  const LS = 'baba_manette_v1';
+  const AD = window.mntAdapter, LS = AD ? AD.ls : 'baba_manette_v1';
+  const esc = t => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const ACTIONS = [
     ['show', 'Voir le verso'], ['hide', 'Annuler / revenir au recto'],
     ['next', 'Carte suivante'], ['prev', 'Carte précédente'], ['ok', 'Juste'], ['mid', 'À revoir'], ['ko', 'Faux'], ['exit', 'Quitter le plein écran']
@@ -11,7 +12,7 @@
   try{ map = JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){}
   const save = () => { try{ localStorage.setItem(LS, JSON.stringify(map)); }catch(e){} };
   const $ = id => document.getElementById(id);
-  const isFs = () => fsS.classList.contains('open');
+  const isFs = () => AD ? AD.isFs() : fsS.classList.contains('open');
 
   const PAGES = {
     'page-situations': ['cardS','nextCardS','prevCardS','flashViewS'], 'page-gram': ['cardG','nextCardG','prevCardG'],
@@ -19,6 +20,7 @@
   };
   const NOTE = ['ok', 'mid', 'ko'];
   function run(a){
+    if(AD) return AD.run(a);
     if(isFs()){
       if(a === 'next') fsGo(1);
       else if(a === 'prev') fsGo(-1);
@@ -92,9 +94,9 @@
   document.head.append(st);
   const box = document.createElement('details');
   box.className = 'mnt';
-  regList.before(box);
+  if(AD) AD.place(box); else regList.before(box);
   function render(){
-    const rows = ACTIONS.map(([k, l]) => `<div class="mnt-row"><b>${l}</b><span>${learning === k ? 'Appuyez sur la manette…' : map[k] ? escS(map[k].label) : 'Non réglé'}</span><button class="reg-mark" data-act="${k}">${learning === k ? 'Annuler' : 'Régler'}</button></div>`).join('');
+    const rows = ACTIONS.map(([k, l]) => `<div class="mnt-row"><b>${l}</b><span>${learning === k ? 'Appuyez sur la manette…' : map[k] ? esc(map[k].label) : 'Non réglé'}</span><button class="reg-mark" data-act="${k}">${learning === k ? 'Annuler' : 'Régler'}</button></div>`).join('');
     box.innerHTML = `<summary>Manette</summary><p>Touchez « Régler », puis appuyez sur le bouton voulu de la manette. Ce réglage reste sur cet appareil.</p>${rows}<div class="mnt-row"><b></b><button class="reg-mark" data-act="reset">Tout effacer</button></div>`;
   }
   box.addEventListener('click', e => {

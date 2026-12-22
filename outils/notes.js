@@ -1,28 +1,14 @@
 /* Notes juste / à revoir / faux et révision espacée des situations cliniques */
 (() => {
-  const LS = 'baba_notes_v1', PAS = [3, 7, 15, 30, 60], NEUVES = 20;
+  const LS = 'baba_notes_v1', NEUVES = 20, { today, compute, delai } = SR;
   let notes = {}, hist = [], review = false;
   try{ notes = JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){}
   const save = () => { try{ localStorage.setItem(LS, JSON.stringify(notes)); }catch(e){} };
   const $ = id => document.getElementById(id);
   const key = c => c.group + '|' + c.situation;
-  /* la journée change à 4 h du matin, heure locale */
-  const today = () => { const d = new Date(Date.now() - 4*36e5); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
   const isFs = () => fsS.classList.contains('open');
   const flipped = () => isFs() ? fsFlipped : cardS.classList.contains('flipped');
 
-  function compute(n, g){
-    const t = today(), same = n && n.day === t;
-    const base = !n ? null : same ? n.base : { s: n.s, due: n.due };
-    const fail = g === 'ko' || !!(same && n.fail);
-    let s, due;
-    if(g === 'ko'){ s = 0; due = t; }
-    else if(fail){ s = 0; due = t + 1; }
-    else if(g === 'mid'){ s = Math.max((base ? base.s : 0) - 1, 0); due = t + 1; }
-    else if(base && base.due > t){ s = base.s; due = base.due; } /* en avance : la date prévue ne bouge pas */
-    else { s = (base ? base.s : 0) + 1; due = t + PAS[Math.min(s, PAS.length) - 1]; }
-    return { s, due, day: t, base, fail, neuf: same ? !!n.neuf : !n };
-  }
   function show(verso){
     if(isFs()){ fsFlipped = verso; renderFsS(); }
     renderCardS();
@@ -66,7 +52,6 @@
     refresh();
   }
 
-  const delai = n => n <= 0 ? 'cette séance' : n === 1 ? 'demain' : n + ' j';
   const G = [['ko', 'Faux'], ['mid', 'À revoir'], ['ok', 'Juste']];
   const bar = () => { const d = document.createElement('div'); d.className = 'nt'; d.innerHTML = G.map(([g, l]) => `<button class="nt-${g}" data-n="${g}">${l}<small></small></button>`).join(''); d.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if(b){ e.stopPropagation(); b.blur(); grade(b.dataset.n); } }); return d; };
   const barFs = bar(), barN = bar();
