@@ -11,7 +11,8 @@ export BABA_DIR="$W"; cd "$W"
 python3 tools/build_fc.py
 timeout 55 node tools/tf.js 'iPad (gen 7)' & A=$!
 timeout 55 node tools/tf.js 'iPhone 13' & B=$!
-R=0; wait $A || R=1; wait $B || R=1
+timeout 55 node tools/rl.js & C=$!
+R=0; wait $A || R=1; wait $B || R=1; wait $C || R=1
 [ $R = 0 ] || { echo 'TESTS EN ECHEC : rien n’est modifié.'; exit 1; }
 node tools/pwa.js "$DEPOT/flashcards" flashcards
 ! grep -rqF "$(cat "$2")" --exclude-dir=.git "$DEPOT" || { echo 'MOT DE PASSE EN CLAIR DANS LE DEPOT'; exit 1; }
