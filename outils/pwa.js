@@ -1,17 +1,21 @@
-const fs=require('fs'),c=require('crypto'),{chromium}=require('playwright');const P=process.argv[2]+'/';const pwf='/home/user/BABA-Infection/mot-de-passe.txt';
+const fs=require('fs'),c=require('crypto'),{chromium}=require('playwright');const P=process.argv[2]+'/';const DIR=process.env.BABA_DIR||'/home/user/BABA-Infection',pwf=DIR+'/mot-de-passe.txt';
 const APP={baba:{nom:'BABA',html:'BABA-Infection.html',lettre:'B',fond:'#b5577e',cle:'baba_cle',cache:'baba-v1'},flashcards:{nom:'Flashcards',html:'Flashcards.html',lettre:'F',fond:'#3f78b8',cle:'flashcards_cle',cache:'flashcards-v1'}}[process.argv[3]||'baba'];
 const abc='abcdefghjkmnpqrstuvwxyz23456789';
+const deja=fs.existsSync(P+'data.json')&&JSON.parse(fs.readFileSync(P+'data.json'));
+if(deja&&!fs.existsSync(pwf)){console.error('Mot de passe manquant : rien n’est modifié.');process.exit(1)}
 if(!fs.existsSync(pwf))fs.writeFileSync(pwf,Array.from({length:4},()=>Array.from({length:4},()=>abc[c.randomInt(abc.length)]).join('')).join('-')+'\n',{mode:0o600});
 const pw=fs.readFileSync(pwf,'utf8').trim();
+// ne jamais changer de mot de passe par erreur : il doit ouvrir la version actuelle
+if(deja)try{const b=Buffer.from(deja.ct,'base64'),d=c.createDecipheriv('aes-256-gcm',c.pbkdf2Sync(pw,Buffer.from(deja.salt,'base64'),deja.n,32,'sha256'),Buffer.from(deja.iv,'base64'));d.setAuthTag(b.subarray(-16));d.update(b.subarray(0,-16));d.final()}catch(e){console.error('Mot de passe différent de la version en ligne : rien n’est modifié.');process.exit(1)}
 // même sel d'une version à l'autre : l'appareil déjà déverrouillé le reste
 const salt=fs.existsSync(P+'data.json')?Buffer.from(JSON.parse(fs.readFileSync(P+'data.json')).salt,'base64'):c.randomBytes(16);
 const N=600000,key=c.pbkdf2Sync(pw,salt,N,32,'sha256'),iv=c.randomBytes(12);
 const tags=`<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${APP.nom}"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">`;
-const html=fs.readFileSync('/home/user/BABA-Infection/'+APP.html,'utf8').replace('<head>','<head>'+tags);
+const html=fs.readFileSync(DIR+'/'+APP.html,'utf8').replace('<head>','<head>'+tags);
 const e=c.createCipheriv('aes-256-gcm',key,iv);const ct=Buffer.concat([e.update(html,'utf8'),e.final(),e.getAuthTag()]);
 fs.writeFileSync(P+'data.json',JSON.stringify({salt:salt.toString('base64'),n:N,iv:iv.toString('base64'),ct:ct.toString('base64')}));
 fs.writeFileSync(P+'manifest.webmanifest',JSON.stringify({name:APP.nom,short_name:APP.nom,lang:'fr',start_url:'./',scope:'./',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[180,512].map(s=>({src:`icon-${s}.png`,sizes:`${s}x${s}`,type:'image/png'}))}));
-fs.writeFileSync(P+'.nojekyll','');
+if(APP.nom==='BABA')fs.writeFileSync(P+'.nojekyll','');
 fs.writeFileSync(P+'sw.js',`const C='${APP.cache}',F=['./','data.json','manifest.webmanifest','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
