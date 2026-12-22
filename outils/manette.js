@@ -2,10 +2,10 @@
 (() => {
   const LS = 'baba_manette_v1';
   const ACTIONS = [
-    ['show', 'Voir le verso'], ['hide', 'Revenir au recto'],
-    ['next', 'Carte suivante'], ['prev', 'Carte précédente'], ['exit', 'Quitter le plein écran']
+    ['show', 'Voir le verso'], ['hide', 'Annuler / revenir au recto'],
+    ['next', 'Carte suivante'], ['prev', 'Carte précédente'], ['ok', 'Juste'], ['mid', 'À revoir'], ['ko', 'Faux'], ['exit', 'Quitter le plein écran']
   ];
-  const DEF_KEY = { ArrowRight:'next', ArrowLeft:'prev', ArrowDown:'show', ArrowUp:'hide', Escape:'exit' };
+  const DEF_KEY = { ArrowRight:'next', ArrowLeft:'prev', ArrowDown:'show', ArrowUp:'hide', Escape:'exit', Digit1:'ko', Digit2:'mid', Digit3:'ok' };
   const DEF_PAD = { b15:'next', b14:'prev', b0:'show', b1:'hide', b9:'exit' };
   let map = {}, learning = null;
   try{ map = JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){}
@@ -17,19 +17,24 @@
     'page-situations': ['cardS','nextCardS','prevCardS','flashViewS'], 'page-gram': ['cardG','nextCardG','prevCardG'],
     'page-vect': ['cardV','nextCardV','prevCardV'], 'page-abx': ['card','nextCard','prevCard','flashView']
   };
+  const NOTE = ['ok', 'mid', 'ko'];
   function run(a){
     if(isFs()){
       if(a === 'next') fsGo(1);
       else if(a === 'prev') fsGo(-1);
       else if(a === 'exit') closeFsS();
+      else if(NOTE.includes(a)) babaNotes.grade(a);
       else if((a === 'show') !== fsFlipped) fsAct('flip');
+      else if(a === 'hide') babaNotes.undo();
       return true;
     }
     const page = document.querySelector('.page.active'), ids = page && PAGES[page.id];
     if(!ids || a === 'exit' || !$(ids[0]).offsetParent) return false;
     if(a === 'next') $(ids[1]).click();
     else if(a === 'prev') $(ids[2]).click();
+    else if(NOTE.includes(a)){ if(page.id === 'page-situations') babaNotes.grade(a); }
     else if((a === 'show') !== $(ids[0]).classList.contains('flipped')) $(ids[0]).click();
+    else if(a === 'hide' && page.id === 'page-situations') babaNotes.undo();
     return true;
   }
   /* renvoie true si le bouton a servi */
