@@ -13,7 +13,8 @@ timeout 55 node tools/tf.js 'iPad (gen 7)' & A=$!
 timeout 55 node tools/tf.js 'iPhone 13' & B=$!
 timeout 55 node tools/rl.js & C=$!
 timeout 55 node tools/sel.js & E=$!
-R=0; wait $A || R=1; wait $B || R=1; wait $C || R=1; wait $E || R=1
+timeout 55 node tools/opt.js & F=$!
+R=0; wait $A || R=1; wait $B || R=1; wait $C || R=1; wait $E || R=1; wait $F || R=1
 [ $R = 0 ] || { echo 'TESTS EN ECHEC : rien n’est modifié.'; exit 1; }
 node tools/pwa.js "$DEPOT/flashcards" flashcards
 ! grep -rqF "$(cat "$2")" --exclude-dir=.git "$DEPOT" || { echo 'MOT DE PASSE EN CLAIR DANS LE DEPOT'; exit 1; }

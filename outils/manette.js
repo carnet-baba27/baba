@@ -4,7 +4,7 @@
   const esc = t => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const ACTIONS = [
     ['show', 'Voir le verso'], ['hide', 'Annuler / revenir au recto'],
-    ['next', 'Carte suivante'], ['prev', 'Carte précédente'], ['ok', 'Juste'], ['mid', 'À revoir'], ['ko', 'Faux'], ['exit', 'Quitter le plein écran']
+    ['next', 'Carte suivante'], ['prev', 'Carte précédente'], ['ok', 'Juste'], ['mid', 'À revoir'], ['ko', 'Faux'], ...(AD && AD.extra || []), ['exit', 'Quitter le plein écran']
   ];
   const DEF_KEY = { ArrowRight:'next', ArrowLeft:'prev', ArrowDown:'show', ArrowUp:'hide', Escape:'exit', Digit1:'ko', Digit2:'mid', Digit3:'ok' };
   const DEF_PAD = { b15:'next', b14:'prev', b0:'show', b1:'hide', b9:'exit' };
@@ -50,19 +50,57 @@
     return def && !map[def] ? run(def) : false;
   }
 
-  document.addEventListener('keydown', e => {
-    if(e.isComposing || (!learning && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+  /* journal pour comprendre une manette qui ne répond plus */
+  let journal = [], dernier = Date.now();
+  try{ journal = JSON.parse(localStorage.getItem(LS + '_diag')) || []; }catch(e){}
+  const note = t => { journal.push(new Date().toLocaleTimeString('fr-FR') + ' ' + t); journal = journal.slice(-60); try{ localStorage.setItem(LS + '_diag', JSON.stringify(journal)); }catch(e){} };
+  const signal = t => { const s = Math.round((Date.now() - dernier) / 1000); if(s >= 5) note(t + ' reçu après ' + s + ' s'); dernier = Date.now(); };
+
+  /* l'iPad n'envoie les touches qu'à une page dont un élément a le focus : en garder un en plein écran */
+  const kf = document.createElement('input');
+  kf.id = 'mntFocus'; kf.readOnly = true; kf.tabIndex = -1;
+  kf.setAttribute('inputmode', 'none'); kf.setAttribute('aria-hidden', 'true'); kf.autocomplete = 'off';
+  kf.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;font-size:16px';
+  const fsEl = $(AD ? 'fs' : 'fsS');
+  fsEl.append(kf);
+  const texte = el => el && el !== kf && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+  function garder(){
+    if(!isFs() || document.hidden || texte(document.activeElement)) return;
+    if(document.activeElement !== kf){ kf.focus({ preventScroll: true }); garde = Date.now(); }
+    else if(Date.now() - dernier > 4000 && Date.now() - garde > 4000){ garde = Date.now(); kf.blur(); kf.focus({ preventScroll: true }); }
+  }
+  let garde = 0;
+  setInterval(garder, 1000);
+  fsEl.addEventListener('click', garder);
+  addEventListener('focus', () => { garder(); });
+  addEventListener('blur', () => { if(isFs()) note('page : focus perdu'); });
+  document.addEventListener('visibilitychange', () => { note(document.hidden ? 'page masquée' : 'page affichée'); garder(); });
+
+  const bas = {}; /* dernière fois que chaque touche a été reçue */
+  function touche(e){
     const code = e.code || e.key;
-    if(e.repeat){ if(isFs()) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
     /* hors plein écran, les flèches non réglées gardent leur rôle habituel (défilement) */
     const label = e.key === ' ' ? 'Espace' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
-    if(input('k:' + code, 'Touche ' + label, isFs() ? DEF_KEY[code] : null)){
-      e.preventDefault(); e.stopImmediatePropagation();
-    }
+    signal('Touche ' + label);
+    return input('k:' + code, 'Touche ' + label, isFs() ? DEF_KEY[code] : null);
+  }
+  document.addEventListener('keydown', e => {
+    if(e.isComposing || (!learning && texte(e.target))) return;
+    const code = e.code || e.key, avant = bas[code] || 0;
+    bas[code] = Date.now();
+    /* une vraie répétition suit de près ; sinon le relâchement précédent s'est perdu et c'est un nouvel appui */
+    if(e.repeat && Date.now() - avant < 1000){ if(isFs()) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
+    if(e.repeat) note('appui pris pour une répétition, rattrapé');
+    if(touche(e)){ e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('keyup', e => {
+    const code = e.code || e.key, vu = bas[code];
+    delete bas[code];
+    if(vu || learning || !isFs() || texte(e.target)) return;
+    note('appui manqué, rattrapé au relâchement'); touche(e);
   }, true);
 
   const held = {};
-  let looping = false;
   function pressed(p){
     const s = new Set();
     p.buttons.forEach((b, i) => { if(b.pressed || b.value > .5) s.add('b' + i); });
@@ -72,22 +110,27 @@
     });
     return s;
   }
+  /* ne jamais arrêter d'écouter, même si la manette disparaît un moment */
+  let minuteur = 0;
   function poll(){
+    clearTimeout(minuteur);
     let any = false;
-    for(const p of (navigator.getGamepads ? navigator.getGamepads() : [])){
-      if(!p) continue;
-      any = true;
-      const now = pressed(p), old = held[p.index] || new Set();
-      held[p.index] = now;
-      for(const t of now) if(!old.has(t)) input('g:' + t, 'Bouton ' + t.replace(/^b/, ''), DEF_PAD[t]);
-    }
-    looping = any;
-    if(any) requestAnimationFrame(poll);
+    try{
+      const vus = new Set();
+      for(const p of (navigator.getGamepads ? navigator.getGamepads() : [])){
+        if(!p || p.connected === false) continue;
+        any = true; vus.add(String(p.index));
+        const now = pressed(p), old = held[p.index] || new Set();
+        held[p.index] = now;
+        for(const t of now) if(!old.has(t)){ const l = 'Bouton ' + t.replace(/^b/, ''); signal(l); input('g:' + t, l, DEF_PAD[t]); }
+      }
+      for(const k in held) if(!vus.has(k)) delete held[k];
+    }catch(e){ note('erreur manette : ' + e.message); }
+    minuteur = setTimeout(poll, any ? 16 : 300);
   }
-  const start = () => { if(!looping){ looping = true; requestAnimationFrame(poll); } };
-  addEventListener('gamepadconnected', start);
-  addEventListener('gamepaddisconnected', e => { delete held[e.gamepad.index]; });
-  start();
+  addEventListener('gamepadconnected', () => { note('manette de jeu connectée'); poll(); });
+  addEventListener('gamepaddisconnected', () => note('manette de jeu déconnectée'));
+  poll();
 
   const st = document.createElement('style');
   st.textContent = '.mnt{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:var(--shadow)}.mnt summary{font-weight:700;cursor:pointer}.mnt p{color:var(--ink-dim);font-size:14px;margin:10px 0}.mnt-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mnt-row b{flex:1;font-weight:600}.mnt-row span{color:var(--ink-dim);font-size:13px}.mnt button{padding:8px 14px}';
@@ -97,12 +140,17 @@
   if(AD) AD.place(box); else regList.before(box);
   function render(){
     const rows = ACTIONS.map(([k, l]) => `<div class="mnt-row"><b>${l}</b><span>${learning === k ? 'Appuyez sur la manette…' : map[k] ? esc(map[k].label) : 'Non réglé'}</span><button class="reg-mark" data-act="${k}">${learning === k ? 'Annuler' : 'Régler'}</button></div>`).join('');
-    box.innerHTML = `<summary>Manette</summary><p>Touchez « Régler », puis appuyez sur le bouton voulu de la manette. Ce réglage reste sur cet appareil.</p>${rows}<div class="mnt-row"><b></b><button class="reg-mark" data-act="reset">Tout effacer</button></div>`;
+    box.innerHTML = `<summary>Manette</summary><p>Touchez « Régler », puis appuyez sur le bouton voulu de la manette. Ce réglage reste sur cet appareil.</p>${rows}<div class="mnt-row"><b></b><button class="reg-mark" data-act="diag">Copier le diagnostic</button><button class="reg-mark" data-act="reset">Tout effacer</button></div>`;
   }
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-act]');
     if(!b) return;
     e.stopPropagation();
+    if(b.dataset.act === 'diag'){
+      const t = journal.join('\n') || 'Rien à signaler';
+      navigator.clipboard ? navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copié ✓'; }, () => prompt('Copiez ce texte', t)) : prompt('Copiez ce texte', t);
+      return;
+    }
     if(b.dataset.act === 'reset'){ map = {}; learning = null; save(); }
     else learning = learning === b.dataset.act ? null : b.dataset.act;
     render();
