@@ -5,7 +5,7 @@ const U='file://'+(process.env.BABA_DIR||'/home/user/BABA-Infection')+'/Flashcar
 await p.goto(U);const L=await p.evaluate(()=>D.items.map(i=>[i.theme,i.n,i.cards.length]));
 for(const [t,n,k] of L){await p.evaluate(()=>localStorage.removeItem('flashcards-edn'));await p.reload();
 await p.click(`[data-k=th][data-x="${t}"]`);await p.click(`[data-k=it][data-x="${n}"]`);err=[];await p.reload();
-const r=await p.evaluate(()=>[deck.length,f.th,f.it,document.querySelectorAll('#one').length,!!document.getElementById('review')]);
+const r=await p.evaluate(()=>[deck.length,f.th,f.its.join(),document.querySelectorAll('#one').length,!!document.getElementById('review')]);
 if(r[0]!==k||r[1]!==t||r[2]!==n||!r[3]||!r[4]||err.length){bad++;if(bad<3)console.log('ECHEC',t,n,JSON.stringify(r),err)}}
 err=[];await p.evaluate(()=>{localStorage.setItem('flashcards-edn','{"it":"9999"}');localStorage.setItem('flashcards_notes_v1','{"zz-disparue":{"g":"ko"}}')});await p.reload();
 if(!await p.locator('#one').count()||err.length){bad++;console.log('ECHEC item disparu',err)}

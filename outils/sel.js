@@ -1,0 +1,19 @@
+/* sélection de plusieurs items et de sous-thèmes entiers */
+const {chromium,devices}=require('playwright'),A=require('assert');(async()=>{const b=await chromium.launch();
+const c=await b.newContext({...devices[process.argv[2]||'iPad (gen 7)'],offline:true}),p=await c.newPage();p.setDefaultTimeout(4000);const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto('file://'+(process.env.BABA_DIR||'/home/user/BABA-Infection')+'/Flashcards.html');
+const D=await p.evaluate(()=>D.items.map(i=>({n:i.n,t:i.theme,s:i.sub,e:!!i.e,k:i.cards.length}))),S=()=>p.evaluate(()=>[deck.length,[...new Set(deck.map(c=>c.it.n))].sort().join()]);
+const q=(k,x)=>p.click(`[data-k=${k}][data-x="${x}"]`),sum=a=>a.reduce((n,x)=>n+x.k,0),ns=a=>a.map(x=>x.n).sort().join(),chk=async(a,m)=>A.deepEqual(await S(),[sum(a),ns(a)],m);
+for(const t of [...new Set(D.map(x=>x.t))]){const all=D.filter(x=>x.t===t),I=all.filter(x=>!x.e),E=all.find(x=>x.e);await q('th',t);await chk(I,t+' tous');
+ const subs=[...new Set(I.map(x=>x.s))];
+ for(const s of subs){const g=I.filter(x=>x.s===s);if(g.length<2||subs.length<2)continue;
+  await q('sub',s);await chk(g,s);A.equal(await p.locator('[data-k=sec]').count(),0);
+  await q('it',g[0].n);await chk(g.slice(1),s+' moins un');await q('sub',s);await chk(g,s+' complet');
+  const o=I.find(x=>x.s!==s);await q('it',o.n);await chk([...g,o],s+' plus un');await p.reload();await chk([...g,o],'apres reouverture');await q('sub',s);await chk([o]);A(await p.locator('[data-k=sec]').count()>1);await q('it','');await chk(I)}
+ if(E){await q('it',I[0].n);await q('it',E.n);await chk([E],'essentiel seul');await q('it',I[1].n);await chk([I[1]]);await q('it',E.n);await q('it',E.n);await chk(I)}}
+// ancien reglage enregistre (un seul item)
+await p.evaluate(n=>localStorage.setItem('flashcards-edn',JSON.stringify({it:n})),D.at(-1).n);await p.reload();await chk([D.at(-1)]);
+A.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);A.deepEqual(err,[]);
+const g=D.filter(x=>x.s===D[0].s&&x.t===D[0].t);await q('th',D[0].t);await q('sub',D[0].s);await p.evaluate(()=>scrollTo(0,0));if(process.env.SHOT)await p.screenshot({path:process.env.SHOT});
+if(await p.locator('#review').count()){await p.click('#openfs');A.match(await p.innerText('#fsn'),new RegExp('/ '+sum(g)));await p.click('#fsx')}
+console.log('sélection multiple OK',process.argv[2]||'');await b.close()})().catch(e=>{console.log(e.message,e.stack.split('\n').filter(x=>/sel.js/.test(x))[0]);process.exit(1)})
