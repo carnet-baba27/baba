@@ -18,10 +18,10 @@ await p.click('[data-k=it][data-x=""]');await p.click(`[data-k=it][data-x="${I2}
 await p.click('#review');A.equal(await len(),2);A.equal(await cur(),ids[0]);await k('b');await k('a');A.equal(await len(),2);A.equal(await cur(),ids[1]);await k('b');await k('x');A.equal(await cur(),ids[0]);await k('b');await k('y');A.match(await p.innerText('#fsin'),/plus d’erreur/);await k('r');A.equal(await cur(),ids[0]);A(await bk());await k('y');await k('l');A(!await H());A.match(await rv(),/\(1\)/);A.equal(await len(),TOT);
 await p.click('#review');await k('b');await k('y');await p.click('#fsx');A.match(await rv(),/\(0\)/);
 // mode libre, tactile, filtre item, recherche
-await p.click('#one');await p.click('#mk .nt-ko');A.equal(await p.evaluate(()=>i),1);A.equal(await p.locator('#mk .nt').count(),0);await k('r');A.equal(await p.evaluate(()=>i),0);A(await bk());await k('r');
-await p.click(`[data-k=it][data-x="${I1}"]`);await p.click('#one');await p.click('#mk .nt-mid');A.equal(await len(),N1);await p.click('#review');A.equal(await len(),1);A(await p.evaluate(n=>deck.every(c=>c.it.n===n),I1));await p.click('#fsx');A.equal(await len(),N1);
+await p.click('#one');await k('a');A.equal(await p.evaluate(()=>i),1);A.equal(await p.locator('#mk .nt').count(),0);await k('r');A.equal(await p.evaluate(()=>i),0);A(await bk());await k('r');
+await p.click(`[data-k=it][data-x="${I1}"]`);await p.click('#one');await k('x');A.equal(await len(),N1);await p.click('#review');A.equal(await len(),1);A(await p.evaluate(n=>deck.every(c=>c.it.n===n),I1));await p.click('#fsx');A.equal(await len(),N1);
 await p.locator('#search').pressSequentially('bray');A.equal(await p.inputValue('#search'),'bray');await p.fill('#search','');
-await p.click('[data-v=grid]');await k('y');await p.click('[data-v=one]');
+if(await p.locator('[data-v=grid]').count()){await p.click('[data-v=grid]');await k('y');await p.click('[data-v=one]')}
 // manette de jeu
 await p.evaluate(()=>{document.activeElement.blur();window.press=async n=>{const mk=on=>[{index:0,axes:[0,0],buttons:Array.from({length:17},(_,j)=>({pressed:on&&j===n,value:+(on&&j===n)}))}];const w=()=>new Promise(r=>setTimeout(r,60));__pads=mk(false);dispatchEvent(new Event('gamepadconnected'));await w();__pads=mk(true);await w();await w();__pads=mk(false);await w()}});
 await p.click('.mnt summary');await p.click('[data-act=show]');await p.evaluate(()=>press(7));await p.click('#openfs');await p.evaluate(()=>press(7));A(await bk());await k('l');

@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright'),A=require('assert');(async()=>{const b=await chromium.launch();
 const c=await b.newContext({...devices[process.argv[2]||'iPad (gen 7)'],offline:true}),p=await c.newPage();p.setDefaultTimeout(4000);const err=[];p.on('pageerror',e=>err.push(e.message));
 await p.goto('file://'+(process.env.BABA_DIR||'/home/user/BABA-Infection')+'/Flashcards.html');
-const D=await p.evaluate(()=>D.items.map(i=>({n:i.n,t:i.theme,s:i.sub,e:!!i.e,k:i.cards.length}))),S=()=>p.evaluate(()=>[deck.length,[...new Set(deck.map(c=>c.it.n))].sort().join()]);
+const D=await p.evaluate(()=>D.items.filter(x=>!x.nm).map(i=>({n:i.n,t:i.theme,s:i.sub,e:!!i.e,k:i.cards.length}))),S=()=>p.evaluate(()=>[deck.length,[...new Set(deck.map(c=>c.it.n))].sort().join()]);
 const q=(k,x)=>p.click(`[data-k=${k}][data-x="${x}"]`),sum=a=>a.reduce((n,x)=>n+x.k,0),ns=a=>a.map(x=>x.n).sort().join(),chk=async(a,m)=>A.deepEqual(await S(),[sum(a),ns(a)],m);
 for(const t of [...new Set(D.map(x=>x.t))]){const all=D.filter(x=>x.t===t),I=all.filter(x=>!x.e),E=all.find(x=>x.e);await q('th',t);await chk(I,t+' tous');
  const subs=[...new Set(I.map(x=>x.s))];

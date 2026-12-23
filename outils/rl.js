@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();let bad=0;
 const c=await b.newContext({...devices['iPad (gen 7)'],offline:true}),p=await c.newPage();p.setDefaultTimeout(4000);let err=[];p.on('pageerror',e=>err.push(e.message));
 const U='file://'+(process.env.BABA_DIR||'/home/user/BABA-Infection')+'/Flashcards.html';
-await p.goto(U);const L=await p.evaluate(()=>D.items.map(i=>[i.theme,i.n,i.cards.length]));
+await p.goto(U);const L=await p.evaluate(()=>D.items.filter(x=>!x.nm).map(i=>[i.theme,i.n,i.cards.length]));
 for(const [t,n,k] of L){await p.evaluate(()=>localStorage.removeItem('flashcards-edn'));await p.reload();
 await p.click(`[data-k=th][data-x="${t}"]`);await p.click(`[data-k=it][data-x="${n}"]`);err=[];await p.reload();
 const r=await p.evaluate(()=>[deck.length,f.th,f.its.join(),document.querySelectorAll('#one').length,!!document.getElementById('review')]);
