@@ -9,6 +9,8 @@
   const PZ = 'flashcards_pause_v1';
   let pauses = {};
   try{ pauses = JSON.parse(localStorage.getItem(PZ)) || {}; }catch(e){}
+  /* la pause ne concerne que « Mes notions » */
+  for(const k in pauses) if(BY[k] && !BY[k].it.nm) delete pauses[k];
   const setm = id => { const n = notes[id]; if(pauses[id]) marks[id] = 'pause'; else if(n) marks[id] = n.g === 'ok' ? 'ok' : 'rev'; else delete marks[id]; };
   Object.keys({ ...notes, ...pauses }).forEach(setm);
   const isFs = () => !$('fs').hidden;
@@ -39,7 +41,7 @@
   const pb = document.createElement('button');
   pb.id = 'pausefs'; pb.className = 'flag'; $('fsx').before(pb);
   pb.addEventListener('click', () => mettrePause());
-  const etatP = b => { const c = deck[i]; b.hidden = !c; b.textContent = c && pauses[c.id] ? '▶ Reprendre' : 'Ⅱ Pause'; };
+  const etatP = b => { const c = deck[i]; b.hidden = !c || !c.it.nm; b.textContent = c && pauses[c.id] ? '▶ Reprendre' : 'Ⅱ Pause'; };
   const etat = b => { const c = deck[i], on = !!(c && sig[c.id]); b.hidden = !c; b.textContent = on ? '⚑ Signalée' : '⚐ Signaler'; b.setAttribute('aria-pressed', on); };
   const boite = document.createElement('details');
   boite.className = 'mnt'; boite.id = 'signalees';
@@ -82,7 +84,7 @@
   function pause(id, on){ if(on) pauses[id] = 1; else delete pauses[id]; try{ localStorage.setItem(PZ, JSON.stringify(pauses)); }catch(e){} setm(id); }
   /* mettre en pause : la carte n'est plus montrée, on la retrouve dans « En pause » */
   function mettrePause(){
-    const c = deck[i]; if(!c || !active()) return;
+    const c = deck[i]; if(!c || !c.it.nm || !active()) return;
     const on = !pauses[c.id], h = { id: c.id, pause: on ? 'on' : 'off', deck, i };
     pause(c.id, on);
     if(on !== (f.st === 'pause')){ deck = deck.slice(); deck.splice(i, 1); if(i >= deck.length) i = 0; }
@@ -107,7 +109,7 @@
   const bpp = document.createElement('button');
   bpp.className = 'pill plain'; bpp.id = 'points'; bpp.textContent = 'Point par point';
   bpp.setAttribute('aria-pressed', pp);
-  const outils = document.createElement('span'); outils.className = 'outils'; $('shuffle').before(outils); outils.append(bpp); $('shuffle').hidden = true; /* toujours l'ordre du cours */
+  const outils = document.createElement('span'); outils.className = 'outils'; document.querySelector('.meta').append(outils); outils.append(bpp); if($('shuffle')) $('shuffle').hidden = true; /* toujours l'ordre du cours */
   bpp.addEventListener('click', () => { pp = !pp; try{ localStorage.setItem(PP, pp ? '1' : '0'); }catch(e){} bpp.setAttribute('aria-pressed', pp); back = false; draw(); });
   flip = function(){ if(reste()) vus++; else { back = !back; vus = 1; } draw(); };
   const draw0 = draw, drawfs0 = drawfs, state0 = state, go0 = go, close0 = closefs;
@@ -130,7 +132,7 @@
 
   window.mntAdapter = {
     ls: 'flashcards_manette_v1', isFs,
-    extra: [['flag', 'Signaler la carte'], ['pause', 'Mettre en pause']],
+    extra: [['flag', 'Signaler la carte'], ['pause', 'Mettre en pause (Mes notions)']],
     place(box){ $('app').append(box, boite); },
     run(a){
       if(a === 'exit'){ if(!isFs()) return false; closefs(); return true; }
