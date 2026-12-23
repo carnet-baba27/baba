@@ -4,7 +4,9 @@ await p.addInitScript(()=>{window.__pads=[];navigator.getGamepads=()=>window.__p
 const J0=new Date('2026-12-22T10:00:00+01:00').getTime();await p.clock.install({time:J0});const T=Math.round(Date.UTC(2026,11,22)/864e5);
 const N=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('flashcards_notes_v1')||'{}')),k=x=>p.keyboard.press(x),bk=()=>p.evaluate(()=>back),cur=()=>p.evaluate(()=>deck[i]&&deck[i].id),len=()=>p.evaluate(()=>deck.length),rv=()=>p.innerText('#review');
 const H=()=>p.evaluate(()=>!document.getElementById('fs').hidden);
-await p.goto('file://'+(process.env.BABA_DIR||'/home/user/BABA-Infection')+'/Flashcards.html');const [TOT,I1,N1,I2]=await p.evaluate(()=>{const t=D.items.filter(x=>x.theme===f.th),a=t.find(x=>x.cards.length>3),b=t.find(x=>x!==a);return[scope().length,a.n,a.cards.length,b.n]});A.match(await rv(),/erreurs \(0\)/);A(await p.isDisabled('#review'));A.equal(await len(),TOT);
+/* copie de test : la matière qui a le plus d'items est mise en premier */
+const fs=require('fs'),dir=process.env.BABA_DIR||'/home/user/BABA-Infection',tmp=dir+'/tf-'+process.pid+'.html';{const h=fs.readFileSync(dir+'/Flashcards.html','utf8'),m=h.match(/id="data">(.*?)<\/script>/s),D=JSON.parse(m[1]),n=t=>D.items.filter(x=>x.theme===t.id).length;D.themes.sort((x,y)=>n(y)-n(x));fs.writeFileSync(tmp,h.replace(m[1],()=>JSON.stringify(D).replace(/</g,'\\u003c')))}process.on('exit',()=>fs.rmSync(tmp,{force:true}));
+await p.goto('file://'+tmp);const [TOT,I1,N1,I2]=await p.evaluate(()=>{const t=D.items.filter(x=>x.theme===f.th),a=t.find(x=>x.cards.length>3),b=t.find(x=>x!==a);return[scope().length,a.n,a.cards.length,b.n]});A.match(await rv(),/erreurs \(0\)/);A(await p.isDisabled('#review'));A.equal(await len(),TOT);
 await p.click('.mnt summary');const L={show:'b',hide:'r',next:'d',prev:'u',ok:'y',mid:'x',ko:'a',exit:'l'};for(const a in L){await p.click(`[data-act=${a}]`);await k(L[a])}
 // item choisi, serie libre : 1 faux, 1 a revoir, 1 juste
 await p.reload();await p.click(`[data-k=it][data-x="${I1}"]`);await p.click('#openfs');A.equal(await len(),N1);
