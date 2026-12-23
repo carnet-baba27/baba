@@ -126,6 +126,8 @@
   state = function(){ state0(); const n = errs().length; rv.textContent = `Revoir mes erreurs (${n})`; rv.disabled = !n; };
   go = function(d){ hist = []; go0(d); };
   setMark = grade;
+  /* pause de tout un sujet (bouton de l'artefact) : gardée sur l'appareil, les notes sont conservées */
+  save = (id, v) => { if(BY[id] && BY[id].it.nm) pause(id, v === 'pause'); };
   const end = () => { if(review){ review = false; hist = []; build(); } state(); };
   closefs = function(){ close0(); end(); };
   $('fsx').addEventListener('click', end);
