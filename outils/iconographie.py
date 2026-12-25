@@ -74,9 +74,12 @@ function faceI(c,b){const ti=f.sens==="ti";
   if(!b)return ti?'<div class="tiw"><div class="kick">Quelle image attends-tu ?</div>'+ans(c)+"</div>":'<div class="q qi">'+esc(c.q)+"</div>"+ph(c,"");
   return(ti?"":'<div class="q">'+esc(c.q)+"</div>")+ph(c,ti?" big":" sm")+ans(c)+'<div class="src">'+esc(c.src)+"</div>"}
 /* charge les images de ce qui vient d’être affiché, et prépare celle de la carte suivante */
+/* plein écran, recto : si la question est longue, l’image rétrécit pour que rien ne défile */
+function icoF(el){const b=$("fsbody");if(!b||!b.contains(el)||back)return;requestAnimationFrame(()=>{const im=el.querySelector("img"),o=b.scrollHeight-b.clientHeight;if(im&&o>2&&!el.classList.contains("z"))el.style.setProperty("--ih",Math.max(110,im.clientHeight-o)+"px")})}
 function icoH(root){if(!IMG||!root)return;
+  root.querySelectorAll(".ph:not(.load):not(.err)").forEach(icoF);
   root.querySelectorAll(".ph.load").forEach(el=>{const c=BY[el.dataset.ph];if(!c)return;
-    Promise.resolve().then(()=>imgSrc(c)).then(icoL).then(u=>{icoU[c.img]=u;if(el.isConnected){el.classList.remove("load");el.innerHTML=icoT(u)}},
+    Promise.resolve().then(()=>imgSrc(c)).then(icoL).then(u=>{icoU[c.img]=u;if(el.isConnected){el.classList.remove("load");el.innerHTML=icoT(u);icoF(el)}},
       ()=>{if(el.isConnected){el.classList.remove("load");el.classList.add("err");el.innerHTML="<span><b>Image indisponible</b>Elle s’affichera une fois chargée avec une connexion.</span>"}})});
   const nx=deck.length>1&&deck[(i+1)%deck.length];
   if(nx&&nx.img&&!icoU[nx.img])Promise.resolve().then(()=>imgSrc(nx)).then(icoL).then(u=>{icoU[nx.img]=u},()=>{})}
