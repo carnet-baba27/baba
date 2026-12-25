@@ -35,7 +35,7 @@ Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans
 | 316 | Syndromes myélodysplasiques | 31 | Sources | Refait ; dont 6 pièges |
 | 317 | Syndromes myéloprolifératifs | 40 | Sources | Nouvel item ; dont 2 pièges |
 | 320 | Myélome multiple | 49 | Sources | Refait ; dont 5 pièges |
-| Spécial hémato : ne pas confondre | Cartes transversales des 15 items d'hématologie | 47 | Sources | À sa demande : phénotypes dans le sens « marqueurs → maladie », scores pronostiques avec leurs critères ; Placé comme « Essentiel » d'Hématologie (E-hemato) ; à tenir à jour si une fiche change |
+| Spécial hémato : ne pas confondre | Cartes transversales des 15 items d'hématologie | 47 | Sources | À sa demande : phénotypes et translocations dans le sens « marqueur ou anomalie → maladie », scores pronostiques avec leurs critères ; Placé comme « Essentiel » d'Hématologie (E-hemato) ; à tenir à jour si une fiche change |
 | Essentiel soins palliatifs | Socle commun aux items 139 à 143 | 65 | PDF | Version complète (pas la version raccourcie) |
 | 139 | Soins palliatifs : repères, organisation | 33 | PDF | Seulement ce qui est propre à l'item |
 | 140 | Soins palliatifs : accompagnement, éthique | 19 | PDF | idem |
