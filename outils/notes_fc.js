@@ -32,29 +32,51 @@
   const garderSig = () => { try{ localStorage.setItem(SG, JSON.stringify(sig)); }catch(e){} };
   const fb = document.createElement('button');
   fb.id = 'flagfs'; fb.className = 'flag'; $('fsx').before(fb);
-  function signaler(){
+  /* motifs en un toucher : la liste copiée dit au projet quoi corriger */
+  const MOT = [['hs', 'Hors sujet'], ['tc', 'Trop chargée'], ['mq', 'Incomplète']];
+  const motifs = s => MOT.filter(([k]) => (s.r || []).includes(k)).map(([, l]) => l);
+  /* au doigt : signaler / retirer. À la manette (cycle = true) : signalée, puis chaque motif, puis retirée */
+  function signaler(cycle){
     const c = deck[i]; if(!c || !active()) return;
-    if(sig[c.id]) delete sig[c.id]; else sig[c.id] = { it: c.it.n, q: c.q, m: '' };
+    const s = sig[c.id], neuf = !s;
+    if(!s) sig[c.id] = { it: c.it.n, q: c.q, s: c.src || '', m: '', r: [] };
+    else if(cycle === true){
+      /* plusieurs motifs cochés au doigt : on repart de « signalée » ; un commentaire n'est jamais effacé d'un appui */
+      const r = s.r || [], n = r.length === 1 ? MOT.findIndex(([k]) => k === r[0]) + 1 : r.length ? -1 : 0;
+      if(n < 0) s.r = []; else if(n < MOT.length) s.r = [MOT[n][0]]; else if(s.m) s.r = []; else delete sig[c.id];
+    }
+    else delete sig[c.id];
+    garderSig(); listeSig(); draw();
+    if(neuf && !isFs()){ const m = document.querySelector('#stage .mot'); if(m) m.scrollIntoView({ block: 'nearest' }); }
+  }
+  function motif(k){
+    const c = deck[i], s = c && sig[c.id]; if(!s) return;
+    const r = s.r || []; s.r = r.includes(k) ? r.filter(x => x !== k) : r.concat(k);
     garderSig(); listeSig(); draw();
   }
-  fb.addEventListener('click', signaler);
+  const puces = el => { const c = deck[i], s = c && sig[c.id]; el.hidden = !s;
+    el.innerHTML = s ? MOT.map(([k, l]) => `<button data-mot="${k}" aria-pressed="${(s.r || []).includes(k)}">${l}</button>`).join('') : ''; };
+  const surPuce = e => { const b = e.target.closest('[data-mot]'); if(b){ e.stopPropagation(); motif(b.dataset.mot); const k = $('mntFocus'); if(isFs() && k) k.focus({ preventScroll: true }); /* la manette doit continuer à répondre */ } };
+  const fm = document.createElement('div');
+  fm.id = 'fsmot'; fm.className = 'mot'; fm.setAttribute('aria-label', 'Ce qui ne va pas'); fm.addEventListener('click', surPuce);
+  fb.addEventListener('click', () => signaler());
   const pb = document.createElement('button');
   pb.id = 'pausefs'; pb.className = 'flag'; $('fsx').before(pb);
   pb.addEventListener('click', () => mettrePause());
   const etatP = b => { const c = deck[i]; b.hidden = !c || !c.it.nm; b.textContent = c && pauses[c.id] ? '▶ Reprendre' : 'Ⅱ Pause'; };
-  const etat = b => { const c = deck[i], on = !!(c && sig[c.id]); b.hidden = !c; b.textContent = on ? '⚑ Signalée' : '⚐ Signaler'; b.setAttribute('aria-pressed', on); };
+  const etat = b => { const c = deck[i], on = !!(c && sig[c.id]); b.hidden = !c; const m = on ? motifs(sig[c.id]) : []; b.textContent = on ? '⚑ Signalée' + (m.length ? ' · ' + (m.length > 1 ? m.length + ' motifs' : m[0]) : '') : '⚐ Signaler'; b.setAttribute('aria-pressed', on); };
   const boite = document.createElement('details');
   boite.className = 'mnt'; boite.id = 'signalees';
   function listeSig(){
     const ks = Object.keys(sig);
     boite.hidden = !ks.length;
-    boite.innerHTML = `<summary>Cartes signalées (${ks.length})</summary><p>Copiez la liste et envoyez-la à Claude pour corriger les cartes.</p>` + ks.map(k => `<div class="sg"><b>${esc(sig[k].it)} · ${esc(sig[k].q)}</b><input data-sg="${k}" value="${esc(sig[k].m)}" placeholder="Ce qui ne va pas (facultatif)" aria-label="Ce qui ne va pas"><button class="reg-mark" data-rm="${k}">Retirer</button></div>`).join('') + '<div class="mnt-row"><b></b><button class="reg-mark" data-copy>Copier la liste</button></div>';
+    boite.innerHTML = `<summary>Cartes signalées (${ks.length})</summary><p>Copiez la liste et envoyez-la à Claude pour corriger les cartes.</p>` + ks.map(k => `<div class="sg"><b>${esc(sig[k].it)} · ${esc(sig[k].q)}</b>${motifs(sig[k]).length ? `<span class="sgm">${esc(motifs(sig[k]).join(' · '))}</span>` : ''}<input data-sg="${k}" value="${esc(sig[k].m)}" placeholder="Ce qui ne va pas (facultatif)" aria-label="Ce qui ne va pas"><button class="reg-mark" data-rm="${k}">Retirer</button></div>`).join('') + '<div class="mnt-row"><b></b><button class="reg-mark" data-copy>Copier la liste</button></div>';
   }
   boite.addEventListener('input', e => { const k = e.target.dataset.sg; if(k && sig[k]){ sig[k].m = e.target.value; garderSig(); } });
   boite.addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
     if(b.dataset.rm){ delete sig[b.dataset.rm]; garderSig(); listeSig(); draw(); return; }
-    const t = 'Cartes à corriger dans Flashcards EDN :\n' + Object.keys(sig).map(k => `- [${k}] ${sig[k].it} · ${sig[k].q}${sig[k].m ? ' → ' + sig[k].m : ''}`).join('\n');
+    const t = 'Cartes à corriger dans Flashcards EDN :\n' + Object.keys(sig).map(k => `- [${k}] ${sig[k].it} · ${sig[k].q}${sig[k].s || (BY[k] && BY[k].src) ? ' | ' + (sig[k].s || BY[k].src) : ''}${motifs(sig[k]).length ? ' (' + motifs(sig[k]).join(' ; ').toLowerCase() + ')' : ''}${sig[k].m ? ' → ' + sig[k].m : ''}`).join('\n');
     navigator.clipboard ? navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copié ✓'; }, () => prompt('Copiez ce texte', t)) : prompt('Copiez ce texte', t);
   });
   const active = () => isFs() || view === 'one';
@@ -114,10 +136,10 @@
   flip = function(){ if(reste()) vus++; else { back = !back; vus = 1; } draw(); };
   const draw0 = draw, drawfs0 = drawfs, state0 = state, go0 = go, close0 = closefs;
   draw = function(){ draw0(); bar($('mk')); cacher($('one'));
-    if($('one')){ const b = document.createElement('button'); b.className = 'flag'; etat(b); b.addEventListener('click', signaler); const q = document.createElement('button'); q.className = 'flag'; etatP(q); q.addEventListener('click', () => mettrePause()); const r = document.createElement('div'); r.className = 'row'; r.append(b, q); $('stage').append(r); } };
+    if($('one')){ const b = document.createElement('button'); b.className = 'flag'; etat(b); b.addEventListener('click', () => signaler()); const q = document.createElement('button'); q.className = 'flag'; etatP(q); q.addEventListener('click', () => mettrePause()); const r = document.createElement('div'); r.className = 'row'; r.append(b, q); const m = document.createElement('div'); m.className = 'mot'; puces(m); m.addEventListener('click', surPuce); $('stage').append(r, m); } };
   drawfs = function(){
     const y = back && vus > 1 && vus < Infinity ? $('fsbody').scrollTop : 0;
-    drawfs0(); bar($('fsmk')); cacher($('fsin')); etat(fb); etatP(pb);
+    drawfs0(); bar($('fsmk')); cacher($('fsin')); etat(fb); etatP(pb); if(!fm.parentNode) fb.closest('.fshead').after(fm); puces(fm);
     if(pp && y !== null && back && vus > 1 && vus < Infinity){ $('fsbody').scrollTop = y; const li = $('fsin').querySelectorAll('.a>ul>li')[vus - 1]; if(li) li.scrollIntoView({ block: 'nearest' }); }
     if(!review) return;
     $('fsn').textContent = deck.length ? deck.length + (deck.length > 1 ? ' restantes' : ' restante') : '';
@@ -147,14 +169,14 @@
         else if(isFs() && b.scrollTop + b.clientHeight < b.scrollHeight - 4) b.scrollTop += b.clientHeight * .7; /* longue réponse : la suite */
       }
       else if(a === 'hide'){ if(back){ back = false; vus = 1; draw(); } else undo(); }
-      else if(a === 'flag') signaler();
+      else if(a === 'flag') signaler(true);
       else if(a === 'pause') mettrePause();
       else grade(a);
       return true;
     }
   };
   const st = document.createElement('style');
-  st.textContent = '#mk,#fsmk{flex-wrap:nowrap;max-width:640px;margin-left:auto;margin-right:auto}.nt{flex:1;font-weight:700;border:0;border-radius:12px;padding:10px 6px;min-height:44px}#app .outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.later{visibility:hidden}.encore{margin:6px 0 0;color:var(--th);font-weight:600;font-size:16px}.flag{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;padding:6px 10px;white-space:nowrap}.flag[aria-pressed=true]{color:#a3401f;font-weight:600}.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.sg b{flex:1 1 100%;font-weight:600}.sg input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:16px}@media(max-width:640px){#fs .fshead{flex-wrap:wrap;gap:0 4px}#fs .fshead .n{margin-right:auto}#fs .fshead .tag{flex:1 1 100%;order:1}}#review:disabled{opacity:.5;cursor:default}.nt-ko{background:#fbdcdc;color:#8c2424}.nt-mid{background:#fdeccb;color:#7a4b06}.nt-ok{background:#d8f1df;color:#1f5a2c}#app .mnt{margin-top:32px;--ink-dim:var(--dim);--shadow:none}.mnt .reg-mark{min-height:44px;border-radius:22px;border:1px solid var(--pillline);background:var(--pill);color:var(--pillink);font-weight:600;font-size:15px}';
+  st.textContent = '#mk,#fsmk{flex-wrap:nowrap;max-width:640px;margin-left:auto;margin-right:auto}.nt{flex:1;font-weight:700;border:0;border-radius:12px;padding:10px 6px;min-height:44px}#app .outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.later{visibility:hidden}.encore{margin:6px 0 0;color:var(--th);font-weight:600;font-size:16px}.flag{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;padding:6px 10px;white-space:nowrap}.flag[aria-pressed=true]{color:#a3401f;font-weight:600}.mot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}.mot[hidden]{display:none}#fsmot{justify-content:flex-end;padding:0 16px}.mot button{min-height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--dim);font:inherit;font-size:14px;padding:6px 12px}.mot button[aria-pressed=true]{background:#fbe9e2;border-color:#e2b3a2;color:#a3401f;font-weight:600}.sgm{flex:1 1 100%;color:#a3401f;font-size:14px}.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.sg b{flex:1 1 100%;font-weight:600}.sg input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:16px}@media(max-width:640px){#fs .fshead{flex-wrap:wrap;gap:0 4px}#fs .fshead .n{margin-right:auto}#fs .fshead .tag{flex:1 1 100%;order:1}}#review:disabled{opacity:.5;cursor:default}.nt-ko{background:#fbdcdc;color:#8c2424}.nt-mid{background:#fdeccb;color:#7a4b06}.nt-ok{background:#d8f1df;color:#1f5a2c}#app .mnt{margin-top:32px;--ink-dim:var(--dim);--shadow:none}.mnt .reg-mark{min-height:44px;border-radius:22px;border:1px solid var(--pillline);background:var(--pill);color:var(--pillink);font-weight:600;font-size:15px}';
   document.head.append(st);
   listeSig(); state(); build();
 })();
