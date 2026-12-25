@@ -30,6 +30,7 @@ timeout 40 node tools/pwa.js "$W/site" flashcards ${IMG:+"$IMG"} & H=$!
 R=0; wait $A || R=1; wait $B || R=1; wait $C || R=1; wait $C2 || R=1; wait $C3 || R=1; wait $E || R=1; wait $F || R=1; wait $G || R=1; wait $H || R=1
 # test de l'iconographie sur la copie chiffrée, après les autres (moins de charge en même temps)
 [ $R = 0 ] && { timeout 150 node tools/icono.js "$W/site" || R=1; }
+[ $R = 0 ] && { timeout 60 node tools/atb.js || R=1; }
 [ $R = 0 ] || { echo 'TESTS EN ECHEC : rien n’est modifié.'; exit 1; }
 ! grep -rqF "$(cat "$MDP")" "$W/site" "$ICI" || { echo 'MOT DE PASSE EN CLAIR : rien n’est modifié.'; exit 1; }
 rm -rf "$DEPOT/flashcards/img"; cp -R "$W/site/." "$DEPOT/flashcards/"
