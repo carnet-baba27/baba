@@ -1,0 +1,5 @@
+const {chromium,devices}=require('playwright'),fs=require('fs'),A=require('assert');const pw=fs.readFileSync('/home/user/BABA-Infection/mot-de-passe.txt','utf8').trim(),U=process.argv[2];
+(async()=>{const b=await chromium.launch(),c=await b.newContext(devices['iPad (gen 7)']);const err=[];
+const open=async(u,sel,first)=>{const p=await c.newPage();p.setDefaultTimeout(9000);p.on('pageerror',e=>err.push(e.message));await p.goto(u);if(first){await p.fill('#p',pw);await p.click('#b')}await p.waitForSelector(sel,{state:'attached'});if(first){await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await p.waitForTimeout(1500)}const t=await p.title()+' | '+await p.innerText(sel);await p.close();return t};
+console.log(await open(U,'#reviewS',1));console.log(await open(U+'flashcards/','#review',1));
+await c.setOffline(true);console.log('hors ligne:',await open(U,'#reviewS'),'/',await open(U+'flashcards/','#review'));A.deepEqual(err,[]);await b.close()})().catch(e=>{console.log(e.message);process.exit(1)})
