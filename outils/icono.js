@@ -98,7 +98,7 @@ try{for(const [nom,dv] of DV){const complet=nom==='ipad-portrait';
   await p.click('#one .q');await o.img('#one');A.equal(await o.large(),0);await shot('carte-verso-image-texte');await p.click('#one .q');
   // plein écran, sens image → texte ; manette de jeu pour retourner, touche réglée pour noter
   await p.click('#openfs');await o.img('#fsin');A(await o.dedans('#fsin'),nom+' : l’image tient dans le plein écran');
-  A(await Ev(()=>{const e=document.getElementById('fsbody');return e.scrollHeight<=e.clientHeight+2}),nom+' : recto sans défilement');await shot('plein-ecran-recto-image');
+  A(await p.waitForFunction(()=>{const e=document.getElementById('fsbody');return e.scrollHeight<=e.clientHeight+2},null,{timeout:3000}).then(()=>true,()=>false),nom+' : recto sans défilement');await shot('plein-ecran-recto-image');
   const id0=await Ev(()=>deck[i].id);
   await Ev(async()=>{const mk=on=>[{index:0,connected:true,axes:[0,0],buttons:Array.from({length:17},(_,j)=>({pressed:on&&j===0,value:+(on&&j===0)}))}],w=()=>new Promise(r=>setTimeout(r,70));__pads=mk(false);dispatchEvent(new Event('gamepadconnected'));await w();__pads=mk(true);await w();await w();__pads=mk(false);await w()});
   A(await Ev(()=>back),'la manette retourne la carte-image');await o.img('#fsin');A(await Ev(()=>!!document.querySelector('#fsin .a')));await shot('plein-ecran-verso-image-texte');

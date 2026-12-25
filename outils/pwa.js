@@ -1,5 +1,5 @@
 const fs=require('fs'),c=require('crypto'),{chromium}=require('playwright');const P=process.argv[2]+'/';const DIR=process.env.BABA_DIR||'/home/user/BABA-Infection',pwf=DIR+'/mot-de-passe.txt';
-const APP={baba:{nom:'BABA',html:'BABA-Infection.html',lettre:'B',fond:'#b5577e',cle:'baba_cle',cache:'baba-v1'},flashcards:{nom:'Flashcards',html:'Flashcards.html',lettre:'F',fond:'#3f78b8',cle:'flashcards_cle',cache:'flashcards-v1'}}[process.argv[3]||'baba'];
+const APP={baba:{nom:'BABA',html:'BABA-Infection.html',lettre:'B',fond:'#b5577e',cle:'baba_cle',cache:'baba-v1'},flashcards:{nom:'Sensei',html:'Flashcards.html',lettre:'S',fond:'#3f78b8',cle:'flashcards_cle',cache:'flashcards-v1'}}[process.argv[3]||'baba'];
 const abc='abcdefghjkmnpqrstuvwxyz23456789';
 const deja=fs.existsSync(P+'data.json')&&JSON.parse(fs.readFileSync(P+'data.json'));
 if(deja&&!fs.existsSync(pwf)){console.error('Mot de passe manquant : rien n’est modifié.');process.exit(1)}
