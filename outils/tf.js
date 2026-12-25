@@ -1,3 +1,5 @@
+/* une boîte de dialogue fermée pendant l'arrêt du navigateur n'est pas un échec du test */
+process.on('unhandledRejection',e=>{if(!/handleJavaScriptDialog/.test(String(e&&e.message))){console.error(e);process.exit(1)}});
 const {chromium,devices}=require('playwright'),A=require('assert');(async()=>{const b=await chromium.launch(),dv=process.argv[2];
 const c=await b.newContext({...devices[dv],offline:true,timezoneId:'Europe/Paris'}),p=await c.newPage();p.setDefaultTimeout(4000);const err=[];p.on('pageerror',e=>err.push(e.message));
 await p.addInitScript(()=>{window.__pads=[];navigator.getGamepads=()=>window.__pads});

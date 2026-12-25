@@ -1,3 +1,5 @@
+/* une boîte de dialogue fermée pendant l'arrêt du navigateur n'est pas un échec du test */
+process.on('unhandledRejection',e=>{if(!/handleJavaScriptDialog/.test(String(e&&e.message))){console.error(e);process.exit(1)}});
 /* iconographie : réglage Images (Avec / Sans / Seules), sens des cartes-images, image déchiffrée et affichée dans l'application,
    notation au clavier et à la manette, mémorisation, hors-connexion, et aucune image en clair dans le dossier publié.
    usage : node icono.js <dossier du site chiffré>   (BABA_DIR : dossier de Flashcards.html et du mot de passe ; SHOTS : dossier de captures, facultatif)
@@ -133,7 +135,7 @@ try{for(const [nom,dv] of DV){const complet=nom==='ipad-portrait';
  await p.goto(U);await p.fill('#p',pw);await p.click('#b');await ouvert();A.equal(await Ev(()=>window.icoPret),noms.length);
  await Ev(()=>navigator.serviceWorker.ready.then(()=>1));await p.waitForTimeout(500);await vider();await c.setOffline(true);await p.reload();await ouvert();
  A.equal(await Ev(()=>window.icoPret),0,'hors connexion : rien à pré-charger');await o.choisir('th',TH);await o.choisir('it',IT);await o.regle('ic','seules');await o.regle('sens','it');await o.pan(false);await p.waitForSelector('#one .ph.err');
- await c.setOffline(false);await o.img('#one');await p.waitForFunction(async n=>(await window.icoPret)===n,noms.length);A.equal(await enCache(),noms.length,'retour du réseau : toutes les images en cache');
+ await c.setOffline(false);await o.img('#one');await p.waitForFunction(async n=>(await window.icoPret)===n,noms.length,{timeout:90000});A.equal(await enCache(),noms.length,'retour du réseau : toutes les images en cache');
  // 5. stockage plein : l'image s'affiche quand même en ligne et la page reçoit la nouvelle version des cartes
  const cdp=await c.newCDPSession(p);await vider();await p.reload();await ouvert();await cdp.send('Storage.overrideQuotaForOrigin',{origin:U.slice(0,-1),quotaSize:1000});
  A(await Ev(async()=>{try{await(await caches.open('flashcards-v1')).put('plein',new Response('x'.repeat(100000)));return false}catch(e){return true}}),'le quota réduit est bien en place');

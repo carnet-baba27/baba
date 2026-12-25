@@ -1,3 +1,5 @@
+/* une boîte de dialogue fermée pendant l'arrêt du navigateur n'est pas un échec du test */
+process.on('unhandledRejection',e=>{if(!/handleJavaScriptDialog/.test(String(e&&e.message))){console.error(e);process.exit(1)}});
 /* « Mes notions » : vide, puis avec les cartes présentes (ou des cartes factices), et réouverture */
 const {chromium,devices}=require('playwright'),A=require('assert'),fs=require('fs');(async()=>{const dir=process.env.BABA_DIR||'/home/user/BABA-Infection';
 let h=fs.readFileSync(dir+'/Flashcards.html','utf8');if(!h.includes('NOTIONS-MODE')){console.log('pas de mode notions');return}

@@ -7,6 +7,8 @@ description.json = liste d'entrées :
   - image : chemin de la capture (relatif au fichier JSON) ; PNG, JPEG, WebP, TIFF… (HEIC seulement si pillow_heif est installé)
   - a : une phrase, une liste de phrases, ou des paires [0|1, texte] comme les autres cartes
   - q (facultatif) : question courte ; t (facultatif) : marque « tombé »
+  - si l'item n'existe pas encore dans la page, il est créé quand l'entrée donne "nom" et "theme" (id de matière),
+    avec en option "sub" (sous-thème) et, pour une matière nouvelle, "theme_nom", "theme_c", "theme_bg"
   - "supprimer": true retire la carte de cette image dans cet item ; la capture n'est plus nécessaire si on donne
     l'identifiant de la carte à la place de l'image : {"item": "213", "id": "213-i0a1b2c3d", "supprimer": true}
 
@@ -58,7 +60,16 @@ def convertir(chemin, cible):
 
 bilan = {'ajoutées': 0, 'mises à jour': 0, 'inchangées': 0, 'retirées': 0}; touches = []
 for k, e in enumerate(entrees):
-    n = str(e['item']); it = next((i for i in D['items'] if i['n'] == n), None); assert it, (k, 'item inconnu', n)
+    n = str(e['item']); it = next((i for i in D['items'] if i['n'] == n), None)
+    if it is None and e.get('nom') and e.get('theme'):
+        # item sans carte de cours : on le crée (nom, matière, sous-thème donnés par l'entrée), rangé après les items de sa matière
+        if not any(t['id'] == e['theme'] for t in D['themes']):
+            assert e.get('theme_nom'), (k, 'nouvelle matière sans nom', e['theme'])
+            D['themes'].append({'id': e['theme'], 'name': e['theme_nom'], 'c': e.get('theme_c', '#5b6f8a'), 'bg': e.get('theme_bg', '#e8eef6')})
+        it = {'n': n, 'name': e['nom'], 'sub': e.get('sub', ''), 'theme': e['theme'], 'cards': []}
+        pos = max((j for j, i in enumerate(D['items']) if i['theme'] == e['theme']), default=len(D['items']) - 1)
+        D['items'].insert(pos + 1, it); bilan['items créés'] = bilan.get('items créés', 0) + 1
+    assert it, (k, 'item inconnu (donner nom et theme pour le créer)', n)
     if it not in touches: touches.append(it)
     if e.get('supprimer') and e.get('id'):  # retrait par identifiant, sans la capture d'origine
         assert re.fullmatch(re.escape(n) + r'-i[0-9a-f]{8}', e['id']), (k, 'id attendu : <item>-i<8 caractères>', e['id'])

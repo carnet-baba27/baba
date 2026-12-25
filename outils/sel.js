@@ -1,3 +1,5 @@
+/* une boîte de dialogue fermée pendant l'arrêt du navigateur n'est pas un échec du test */
+process.on('unhandledRejection',e=>{if(!/handleJavaScriptDialog/.test(String(e&&e.message))){console.error(e);process.exit(1)}});
 /* sélection de plusieurs items et de sous-thèmes entiers */
 const {chromium,devices}=require('playwright'),A=require('assert');(async()=>{const b=await chromium.launch();
 const c=await b.newContext({...devices[process.argv[2]||'iPad (gen 7)'],offline:true}),p=await c.newPage();p.setDefaultTimeout(4000);const err=[];p.on('pageerror',e=>err.push(e.message));

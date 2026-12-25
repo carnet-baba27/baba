@@ -1,3 +1,5 @@
+/* une boîte de dialogue fermée pendant l'arrêt du navigateur n'est pas un échec du test */
+process.on('unhandledRejection',e=>{if(!/handleJavaScriptDialog/.test(String(e&&e.message))){console.error(e);process.exit(1)}});
 /* rouvrir l'application après avoir choisi un item, dans chaque matière ; et avec un item disparu */
 const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();let bad=0;
 const c=await b.newContext({...devices['iPad (gen 7)'],offline:true}),p=await c.newPage();p.setDefaultTimeout(4000);let err=[];p.on('pageerror',e=>err.push(e.message));

@@ -46,3 +46,17 @@ Envoyer un message (`send_message`) à la conversation tableau de bord, c'est-à
 ## Conversations de création de cartes
 
 Elles n'ont pas besoin du mot de passe : elles mettent les cartes dans l'artefact (méthode dans `SUIVI-FLASHCARDS.md`) et la tâche de nuit met l'application à jour. Elles tiennent `SUIVI-FLASHCARDS.md` à jour si elles peuvent pousser ; sinon elles donnent le texte à l'utilisatrice pour la conversation tableau de bord.
+
+### Iconographie : rattacher de nouvelles images (méthode, décembre 2026)
+
+- L'artefact Flashcards s'appelle maintenant **Sensei** (même identifiant, même adresse).
+- Règle de l'utilisatrice : une image se rattache au **bon item du programme**, même s'il n'a pas encore de cartes de cours.
+  `ajout_images.py` crée l'item quand l'entrée donne `nom` et `theme` (et `sub` ; pour une matière nouvelle :
+  `theme_nom`, `theme_c`, `theme_bg`). Les titres, matières et sous-thèmes viennent de l'artefact Planning (collection `items`).
+- Sources : collèges avec numéros de figure (anatomie pathologique, dermatologie) → seulement les figures citées dans
+  « 📷 À regarder » des fiches ; annales → la vraie question en `q`, réponse en gras, puis « réponse confirmée par la suite
+  du sujet » ou « réponse déduite du collège » ; document personnel d'imagerie → rattachement par diagnostic, relu une
+  seconde fois, les généralités (plans de coupe, séquences, images normales) restent dans la banque.
+- Étapes : description JSON → `ajout_images.py <page actuelle de l'artefact> <sortie> <dossier d'images> <desc.json>` →
+  `maj_flashcards.sh <sortie> <mot de passe> <dossier d'images>` → mettre à jour l'artefact (page + nouvelles `img/*.jpg`)
+  → commit et push. Toujours repartir de la page **actuelle** de l'artefact (une autre conversation peut l'avoir modifiée).
