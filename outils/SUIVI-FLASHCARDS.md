@@ -70,7 +70,7 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - Tout ce qui est marqué tombé (★, ECN, ●) a sa carte. Une marque sur un titre de partie ne force pas une carte par paragraphe.
 - Rang A et rang B : aucune différence. Encadré d'alerte = désaccord entre sources, pas une priorité.
 - Listes d'étiologies, clinique, facteurs de risque, contre-indications, complications, effets indésirables : complètes, même longues.
-- Jamais de posologie. Antibiothérapie d'infectiologie : dans l'application BABA Infection, pas ici (exception gardée : carte d'antibiothérapie de l'item 296).
+- Jamais de posologie. Antibiothérapie d'infectiologie : depuis le 25/12/2026, les situations de BABA Infection sont dans Sensei, dans leurs items, parties « Antibiothérapie · … » (source « BABA Infection »), reprises telles quelles (posologies comprises) ; colorations et effets indésirables des antibiotiques dans le paquet « Repères microbio » (E-reperes). Quand on refait les cartes d'un item avec `fusion.py`, reprendre ces cartes dans le fichier (avec `garde`), sinon elles sont perdues. BABA Infection sera supprimée seulement après son accord.
 - Vert = hors sujet, jamais de carte. Rien qui ne soit dans la fiche.
 - Ordre de la fiche, pas de mélange.
 - Jamais de carte « quelles affirmations sont fausses ? » ni de ligne « X = faux » : écrire le vrai en positif. Les pièges utiles prennent la forme d'une situation clinique → conduite (appréciées, non comptées dans le total).
