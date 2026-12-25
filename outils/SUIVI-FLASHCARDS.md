@@ -24,6 +24,18 @@ Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans
 | 318 | Leucémie lymphoïde chronique | 34 | Sources | Nouvel item |
 | 319 | Lymphomes malins | 77 | Sources | Nouvel item ; dont 5 pièges des annales |
 | 296 | Agranulocytose médicamenteuse | 45 | Sources | Nouvel item ; carbimazole mis en évidence ; familles de médicaments sans le détail des molécules |
+| 212 | Hémogramme | 94 | Sources | Nouvel item ; dont 15 pièges |
+| 213 | Anémie | 113 | Sources | Nouvel item ; dont 14 pièges |
+| 214 | Thrombopénie | 92 | Sources | Nouvel item ; dont 6 pièges |
+| 215 | Purpuras | 92 | Sources | Nouvel item ; dont 9 pièges |
+| 216 | Syndrome hémorragique | 92 | Sources | Nouvel item ; dont 4 pièges |
+| 217 | Syndrome mononucléosique | 35 | Sources | Refait ; dont 7 pièges ; rangé en Médecine interne |
+| 220 | Adénopathie superficielle | 69 | Sources | Refait ; dont 7 pièges ; rangé en Médecine interne |
+| 275 | Splénomégalie | 48 | Sources | Refait ; dont 7 pièges ; rangé en Médecine interne |
+| 316 | Syndromes myélodysplasiques | 31 | Sources | Refait ; dont 6 pièges |
+| 317 | Syndromes myéloprolifératifs | 40 | Sources | Nouvel item ; dont 2 pièges |
+| 320 | Myélome multiple | 49 | Sources | Refait ; dont 5 pièges |
+| Spécial hémato : ne pas confondre | Cartes transversales des 15 items d'hématologie | 44 | Sources | Placé comme « Essentiel » d'Hématologie (E-hemato) ; à tenir à jour si une fiche change |
 | Essentiel soins palliatifs | Socle commun aux items 139 à 143 | 65 | PDF | Version complète (pas la version raccourcie) |
 | 139 | Soins palliatifs : repères, organisation | 33 | PDF | Seulement ce qui est propre à l'item |
 | 140 | Soins palliatifs : accompagnement, éthique | 19 | PDF | idem |
@@ -35,7 +47,8 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 
 ## 3. Ce qui reste à faire
 
-- **Hématologie** (fiches dans Sources) : refaire 217, 220, 275, 316, 320 ; créer 212, 213, 214, 215, 216, 312, 313, 314, 317 (319 fait). Puis un paquet « Spécial hémato : ne pas confondre » (une carte par question transversale, une ligne par maladie : examen du diagnostic, score, etc. ; uniquement ce qui est dans les fiches ; rien d'écrit en négatif).
+- **Hématologie** : terminée le 25 décembre 2026 (212 à 217, 220, 275, 296, 315 à 320, et le paquet « Spécial hémato »).
+- **312, 313, 314** (tumeurs du sein, du testicule, de la vessie) : cartes à créer, fiches dans Sources (ils étaient classés par erreur en hématologie).
 - **Autres items qui ont une fiche dans Sources** : à refaire matière par matière, à la demande.
 - **Items sans fiche dans Sources** (PDF à demander) : 28, 134 à 138, 229, 158, 333, 338, 339, 188, 203, 205, 209, 226, 359, 360, 321 à 327, 329, 330, 152, 154, 157, 170, Essentiel métabo.
 - Travailler par petits lots : la méthode consomme beaucoup.
@@ -46,7 +59,7 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 2. Rédiger les cartes selon `regle-flashcards.md` (un rédacteur).
 3. Relecture contradictoire contre la fiche, puis correction (un relecteur-correcteur).
 4. `fusion.py` pour mettre les cartes dans une copie de la page ; vérifier que seule la ligne des cartes a changé.
-5. `maj_flashcards.sh` (tous les tests doivent passer), mise à jour de l'artefact, puis commit et push de l'application ; vérifier la version en ligne.
+5. (Avant de finir : revérifier que la fiche n'a pas changé dans Sources. En convertissant une fiche HTML en texte, protéger les « < » non balisés, sinon du texte disparaît, comme pour la 320.) `maj_flashcards.sh` (tous les tests doivent passer), mise à jour de l'artefact, puis commit et push de l'application ; vérifier la version en ligne.
 6. Ne jamais lancer de passage « raccourcir » en bloc sur des cartes que l'utilisatrice n'a pas lues : il retire des informations qui comptent.
 
 ## 5. Préférences de l'utilisatrice (résumé ; le détail est dans la règle)
@@ -72,4 +85,6 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - 245 : délai « HSHC en moins de 15 min » gardé (délai, pas dose) ; doses « exigibles » retirées.
 - 142 : carte « LAT chez un nouveau-né, parents opposés » gardée dans l'item, en tension avec l'Essentiel.
 - 319 (à vérifier dans la fiche) : LH « cancer le plus fréquent chez les moins de 40 ans » ; IPI noté « age adjusted » alors que la liste (avec âge et sites extra-ganglionnaires) est celle de l'IPI classique ; « 70 % » attribué à la forme scléronodulaire ; deux formulations de « E » (Ann Arbor), toutes deux gardées.
+- Hématologie, contradictions entre fiches ou dans une fiche : DRESS 2 à 6 semaines (217) ou 9 à 15 jours (220) ; score de CIVD « > 5 » ou « ≥ 5 » (216, carte : ≥ 5) ; myélofibrose après TE ≥ 20 ans ou 10 à 20 ans (317) ; vaccin pneumocoque, deux schémas (275) ; IEC contre-indiqué toujours ou si déshydraté (320).
+- 213 : « PUVAthérapie » du nouveau-né ictérique dans la fiche, « photothérapie » sur la carte (seul écart volontaire).
 - BABA Infection : cinq situations de neutropénie fébrile ajoutées d'après la fiche 296 ; deux recoupent des cartes existantes avec une nuance.
