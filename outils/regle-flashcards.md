@@ -2,7 +2,9 @@
 
 À coller dans les instructions du projet, à la place des règles actuelles.
 
-**Principe : par défaut, chaque ligne non verte de la fiche a sa carte. Tu ne choisis pas ce qui entre, seulement ce qui sort, et uniquement pour un des motifs listés.**
+**Principe 1 : par défaut, chaque ligne non verte de la fiche est examinée. Tu ne choisis pas ce qui entre, seulement ce qui sort, et uniquement pour un des motifs listés.**
+
+**Principe 2 : une flashcard n'est pas la fiche. Elle sert à réviser vite : le fait à retenir, en très peu de mots. Pour comprendre pourquoi, on rouvre la fiche.**
 
 ## Avant de commencer
 1. Numérote dans l'ordre de la fiche chaque puce, ligne de tableau et encadré : ce sont les « unités ». Note pour chacune si elle est en vert et si elle est marquée « déjà tombé » (★ ou ●).
@@ -18,7 +20,11 @@
 - (d) détail d'une maladie qui a son propre item, au-delà de 2 cartes ;
 - (e) chiffre d'épidémiologie sans seuil ni décision ;
 - (f) gène, marqueur secondaire, mécanisme fin ;
-- (g) rien de restituable (voir le test ci-dessous).
+- (g) rien de restituable (voir le test ci-dessous) ;
+- (h) évidence : ce qui se déduit du nom, d'une autre ligne de la carte ou du bon sens médical (« forme aiguë = déficit aigu », « le seuil du laboratoire prime », « kaliurèse inadaptée » quand l'hyperkaliémie est déjà dite, « pas de potassium » justifié par l'hyperkaliémie) ;
+- (i) explication : mécanisme, justification, « parce que », « donc », parenthèse qui dit pourquoi ;
+- (k) détail de référence, « too much » pour une révision rapide : tableaux de pharmacologie (demi-vies, équivalences, activités comparées), classifications fines, valeurs qu'on irait vérifier dans un livre. Vrai et utile en pratique, mais pas l'objet d'une flashcard. Ne s'applique pas à ce qui est marqué ★ ou ● ;
+- (j) généralité valable partout (« grande variabilité individuelle », « rechercher les autres déficits », « traiter la cause » détaillé cause par cause) et contexte sans conséquence (dates, « depuis 1995 », pourcentages qui ne servent à rien).
 
 ## Unité sans ★ ni ● : le test
 4. Contient-elle : un chiffre ou un seuil ? un mot d'obligation ou de négation (jamais, toujours, interdit, pas de, en urgence, d'abord, avant) ? un examen nommé ? un traitement nommé ? un signe, une cause, un facteur de risque, une complication ou une contre-indication ? une comparaison (X et non Y) ? **Un seul oui = carte.** Six non = pas de carte, motif (g).
@@ -32,13 +38,23 @@
 8. Une précision attachée à un élément (terrain, délai, signe associé) reste avec lui.
 
 ## Fidélité à la fiche
-9. Une unité est reprise en entier : ce qui suit un point-virgule ou une parenthèse, la version enfant, les « pas de… » en font partie. Si c'est trop long, fais deux cartes, ne coupe pas.
+9. D'une unité, on garde le fait à retenir, pas la phrase : on retire les explications, les exemples et les précisions qui n'aident pas à répondre. On garde ce qui change la réponse : une négation (« pas de… »), une condition, un seuil, la version enfant.
 10. Rien d'extérieur : chaque carte cite le numéro de l'unité d'où elle vient. Pas de lien, d'exemple ni de précision ajoutés, pas d'information venue d'un autre item.
 11. Pas de carte « transversale » qui recompose des cartes déjà faites, pas de question à réponse oui ou non, pas de carte d'un seul mot si ce mot tient sur la carte voisine.
+11 bis. **Une information n'apparaît qu'une fois dans l'item.** Si un seuil ou un fait a sa propre carte, il est retiré des autres. Pas de ligne de conclusion qui redit les lignes précédentes.
 
 ## Forme
 12. Les cartes suivent l'ordre de la fiche. Première carte : le plan.
 13. Hors listes du point 6 : une question courte, 7 lignes au plus, une idée par ligne, mot clé en gras.
+
+## Style : peu de mots
+13 a. Style télégraphique : quelques mots par ligne, jamais de phrase, pas de parenthèse explicative.
+13 b. Abréviations courantes : AEG, N (normal, pour une valeur biologique), TT (traitement), CTC, HC, IS, ↑ ↓ →, ++ pour marquer l'importance (« clinique ++ », jamais « surtout clinique »).
+13 c. Regrouper par appareil (cardiovasculaire, neurologique, digestif…) en mettant les éléments du même groupe sur une ligne, **sans écrire le nom du groupe**.
+13 d. « Toutes voies », « TT cause », « TT symptomatique » suffisent : ne pas détailler ce que la personne sait déjà à ce stade de l'item.
+13 e. Pièges : si la bonne réponse est déjà écrite sur une carte (« régime normosodé »), ne pas ajouter l'erreur (« hyposodé = faute »). Un piège n'a sa ligne ou sa carte que s'il apporte quelque chose qui n'est écrit nulle part.
+13 f. Les pièges présentés comme de courtes situations cliniques (une situation → la conduite) sont gardés : ils se lisent en deux secondes. Ils ne comptent pas dans le nombre de cartes de l'item.
+13 g. Viser moins de cartes, pas plus : fusionner les cartes d'une ligne avec leur voisine, supprimer celles qui ne contiennent qu'une évidence ou une explication.
 
 ## Auto-vérification, à afficher avant de livrer
 14. Unités ★ ou ● : nombre, nombre avec carte. 100 % attendu ; un manque est une erreur à corriger, pas à justifier.

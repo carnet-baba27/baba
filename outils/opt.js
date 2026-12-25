@@ -33,7 +33,7 @@ A.match(await p.innerText('#signalees summary'),/\(1\)/);await p.click('#signale
 await E(()=>{navigator.clipboard.writeText=async t=>{window.__t=t}});await p.click('[data-copy]');A.match(await E(()=>__t),new RegExp('\\['+id+'\\].*\\| .*\\(trop chargée\\) → gef'));A.match(await p.innerText('#signalees .sgm'),/Trop chargée/);await p.click('[data-rm]');A(!await p.isVisible('#signalees'));
 // à la manette : un bouton fait défiler signalée, chaque motif, puis retirée
 await E(()=>localStorage.setItem('flashcards_manette_v1',JSON.stringify({flag:{tok:'k:KeyF',label:'F'}})));await p.reload();await p.click('#openfs');
-for(const t of ['⚑ Signalée','⚑ Signalée · Hors sujet','⚑ Signalée · Trop chargée','⚑ Signalée · Incomplète','⚐ Signaler']){await k('f');A.equal(await p.innerText('#flagfs'),t)}
+for(const t of ['⚑ Signalée','⚑ Signalée · En trop','⚑ Signalée · Trop chargée','⚑ Signalée · Incomplète','⚐ Signaler']){await k('f');A.equal(await p.innerText('#flagfs'),t)}
 A.equal(await E(()=>localStorage.flashcards_signal_v1),'{}');
 // un toucher sur un motif garde la manette à l'écoute ; plusieurs motifs ou un commentaire ne sont pas effacés d'un appui
 await k('f');await p.click('#fsmot [data-mot=tc]');A.equal(await E(()=>document.activeElement.id),'mntFocus');await p.click('#fsmot [data-mot=hs]');await k('f');A.equal(await p.innerText('#flagfs'),'⚑ Signalée');

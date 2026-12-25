@@ -33,7 +33,7 @@
   const fb = document.createElement('button');
   fb.id = 'flagfs'; fb.className = 'flag'; $('fsx').before(fb);
   /* motifs en un toucher : la liste copiée dit au projet quoi corriger */
-  const MOT = [['hs', 'Hors sujet'], ['tc', 'Trop chargée'], ['mq', 'Incomplète']];
+  const MOT = [['hs', 'En trop'], ['tc', 'Trop chargée'], ['mq', 'Incomplète']];
   const motifs = s => MOT.filter(([k]) => (s.r || []).includes(k)).map(([, l]) => l);
   /* au doigt : signaler / retirer. À la manette (cycle = true) : signalée, puis chaque motif, puis retirée */
   function signaler(cycle){
