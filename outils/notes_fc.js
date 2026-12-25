@@ -19,7 +19,7 @@
   const PP = 'flashcards_points_v1';
   let pp = false, vus = 1;
   try{ pp = localStorage.getItem(PP) === '1'; }catch(e){}
-  const total = c => c.a.filter(x => x[0] === 0).length;
+  const total = c => c.img ? 1 : c.a.filter(x => x[0] === 0).length; /* carte-image : tout d'un coup */
   const reste = () => pp && back && deck[i] && active() ? Math.max(0, total(deck[i]) - vus) : 0;
   const cacher = el => { if(!el) return; const n = reste(); if(!n) return;
     el.querySelectorAll('.a>ul>li').forEach((li, k) => li.classList.toggle('later', k >= vus));
@@ -70,7 +70,7 @@
   function listeSig(){
     const ks = Object.keys(sig);
     boite.hidden = !ks.length;
-    boite.innerHTML = `<summary>Cartes signalées (${ks.length})</summary><p>Copiez la liste et envoyez-la à Claude pour corriger les cartes.</p>` + ks.map(k => `<div class="sg"><b>${esc(sig[k].it)} · ${esc(sig[k].q)}</b>${motifs(sig[k]).length ? `<span class="sgm">${esc(motifs(sig[k]).join(' · '))}</span>` : ''}<input data-sg="${k}" value="${esc(sig[k].m)}" placeholder="Ce qui ne va pas (facultatif)" aria-label="Ce qui ne va pas"><button class="reg-mark" data-rm="${k}">Retirer</button></div>`).join('') + '<div class="mnt-row"><b></b><button class="reg-mark" data-copy>Copier la liste</button></div>';
+    boite.innerHTML = `<summary>Cartes signalées (${ks.length})</summary><p>Copiez la liste et envoyez-la à Claude pour corriger les cartes.</p>` + ks.map(k => `<div class="sg"><b>${esc(sig[k].it)} · ${esc(BY[k] && BY[k].img && sig[k].s ? sig[k].s : sig[k].q)}</b>${motifs(sig[k]).length ? `<span class="sgm">${esc(motifs(sig[k]).join(' · '))}</span>` : ''}<input data-sg="${k}" value="${esc(sig[k].m)}" placeholder="Ce qui ne va pas (facultatif)" aria-label="Ce qui ne va pas"><button class="reg-mark" data-rm="${k}">Retirer</button></div>`).join('') + '<div class="mnt-row"><b></b><button class="reg-mark" data-copy>Copier la liste</button></div>';
   }
   boite.addEventListener('input', e => { const k = e.target.dataset.sg; if(k && sig[k]){ sig[k].m = e.target.value; garderSig(); } });
   boite.addEventListener('click', e => {
@@ -178,5 +178,68 @@
   const st = document.createElement('style');
   st.textContent = '#mk,#fsmk{flex-wrap:nowrap;max-width:640px;margin-left:auto;margin-right:auto}.nt{flex:1;font-weight:700;border:0;border-radius:12px;padding:10px 6px;min-height:44px}#app .outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.later{visibility:hidden}.encore{margin:6px 0 0;color:var(--th);font-weight:600;font-size:16px}.flag{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;padding:6px 10px;white-space:nowrap}.flag[aria-pressed=true]{color:#a3401f;font-weight:600}.mot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}.mot[hidden]{display:none}#fsmot{justify-content:flex-end;padding:0 16px}.mot button{min-height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--dim);font:inherit;font-size:14px;padding:6px 12px}.mot button[aria-pressed=true]{background:#fbe9e2;border-color:#e2b3a2;color:#a3401f;font-weight:600}.sgm{flex:1 1 100%;color:#a3401f;font-size:14px}.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.sg b{flex:1 1 100%;font-weight:600}.sg input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:16px}@media(max-width:640px){#fs .fshead{flex-wrap:wrap;gap:0 4px}#fs .fshead .n{margin-right:auto}#fs .fshead .tag{flex:1 1 100%;order:1}}#review:disabled{opacity:.5;cursor:default}.nt-ko{background:#fbdcdc;color:#8c2424}.nt-mid{background:#fdeccb;color:#7a4b06}.nt-ok{background:#d8f1df;color:#1f5a2c}#app .mnt{margin-top:32px;--ink-dim:var(--dim);--shadow:none}.mnt .reg-mark{min-height:44px;border-radius:22px;border:1px solid var(--pillline);background:var(--pill);color:var(--pillink);font-weight:600;font-size:15px}';
   document.head.append(st);
+  /* iconographie : dans l'application, chaque image est un fichier chiffré img/<empreinte>.bin (iv de 12 octets, puis AES-256-GCM,
+     le nom en donnée associée), ouvert avec la clé de la page ; gardé dans le cache du service worker pour le hors-connexion */
+  if(typeof IMG !== 'undefined' && IMG){
+    const CACHE = 'flashcards-v1', vues = {}, prets = {}, MAXI = 40, MARGE = 20e6;
+    const brute = () => { try{ const s = localStorage.getItem('flashcards_cle'); return s ? Uint8Array.from(atob(s), c => c.charCodeAt(0)) : null; }catch(e){ return null; } };
+    const chemin = g => g.replace(/\.jpg$/, '.bin');
+    let cle = null;
+    const lire = async u => {
+      let k = null;
+      try{ if(window.caches){ k = await caches.open(CACHE); const r = await k.match(u); if(r) return await r.arrayBuffer(); } }catch(e){ k = null; }
+      const r = await fetch(u); if(!r.ok) throw new Error('image absente');
+      if(k) try{ await k.put(u, r.clone()); }catch(e){}
+      return await r.arrayBuffer();
+    };
+    if(brute()){
+      /* mémoire : au plus MAXI images déchiffrées gardées ; les plus anciennes sont libérées, jamais une image affichée ou tout juste demandée */
+      const menage = () => {
+        const ks = Object.keys(prets); if(ks.length <= (window.icoMax || MAXI)) return;
+        const la = new Set([...document.querySelectorAll('.ph img')].map(e => e.getAttribute('src'))), t = Date.now();
+        ks.sort((a, b) => prets[a].t - prets[b].t);
+        for(const k of ks.slice(0, ks.length - (window.icoMax || MAXI))){
+          const p = prets[k]; if(la.has(p.u) || t - p.t < 2000) continue;
+          URL.revokeObjectURL(p.u); delete prets[k]; delete vues[k]; delete icoU[k];
+        }
+      };
+      imgSrc = c => {
+        const k = c.img; if(prets[k]) prets[k].t = Date.now();
+        const r = vues[k] || (vues[k] = (async () => {
+          cle = cle || crypto.subtle.importKey('raw', brute(), 'AES-GCM', false, ['decrypt']);
+          const b = new Uint8Array(await lire(chemin(k)));
+          const clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12), additionalData: new TextEncoder().encode(k.replace(/^.*\//, '').replace(/\.jpg$/, '')) }, await cle, b.subarray(12));
+          const u = URL.createObjectURL(new Blob([clair], { type: 'image/jpeg' }));
+          prets[k] = { u, t: Date.now() };
+          return u;
+        })().catch(e => { delete vues[k]; throw e; }));
+        menage();
+        return r;
+      };
+      /* en arrière-plan : toutes les images dans le cache, celles qui ne servent plus en sortent.
+         Relancé au retour du réseau. S'arrête avant de remplir le stockage (marge gardée pour la mise à jour des cartes). */
+      const place = async () => { try{ const e = await navigator.storage.estimate(); return !(e && e.quota) || e.quota - (e.usage || 0) > MARGE; }catch(e){ return true; } };
+      try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }catch(e){}
+      let enCours = null;
+      const charger = () => enCours || (enCours = (async () => {
+        if(!window.caches) return 0;
+        await new Promise(r => setTimeout(r, 1500));
+        const k = await caches.open(CACHE), ici = new URL('img/', location.href).href, liste = [...new Set(ALL.filter(c => c.img).map(c => chemin(c.img)))];
+        const utiles = new Set(liste.map(u => new URL(u, location.href).href));
+        for(const q of await k.keys()) if(q.url.startsWith(ici) && !utiles.has(q.url)) await k.delete(q);
+        let n = 0, j = 0;
+        for(const u of liste){
+          try{
+            if(await k.match(u)){ n++; continue; }
+            if(j++ % 10 === 0 && !(await place())) break;
+            const r = await fetch(u); if(r.ok){ await k.put(u, r); n++; }
+          }catch(e){ if(e && e.name === 'QuotaExceededError') break; }
+        }
+        return n;
+      })().catch(() => 0).finally(() => { enCours = null; }));
+      window.icoPret = charger();
+      addEventListener('online', () => { window.icoPret = charger(); if(document.querySelector('.ph.err')) draw(); });
+    }
+  }
   listeSig(); state(); build();
 })();

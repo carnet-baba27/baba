@@ -12,6 +12,21 @@ const salt=fs.existsSync(P+'data.json')?Buffer.from(JSON.parse(fs.readFileSync(P
 const N=600000,key=c.pbkdf2Sync(pw,salt,N,32,'sha256'),iv=c.randomBytes(12);
 const tags=`<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${APP.nom}"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">`;
 const html=fs.readFileSync(DIR+'/'+APP.html,'utf8').replace('<head>','<head>'+tags);
+/* iconographie : chaque image citée par la page ("img":"img/<empreinte>.jpg") devient <site>/img/<empreinte>.bin
+   (iv de 12 octets, puis AES-256-GCM avec la clé de la page ; le nom du fichier est lié au contenu comme donnée associée,
+   donc un .bin renommé ou échangé est refusé). Une image déjà chiffrée avec cette clé n'est pas refaite, sauf si le JPEG
+   fourni sous le même nom est différent ;
+   les .bin qui ne servent plus sont retirés. Jamais d'image en clair dans le dossier publié. */
+{const SRC=process.argv[4],DI=P+'img/',need=[...new Set([...html.matchAll(/"img":"img\/([0-9a-f]{8,64})\.jpg"/g)].map(m=>m[1]))];
+const jpg=h=>SRC&&fs.existsSync(SRC+'/'+h+'.jpg')?fs.readFileSync(SRC+'/'+h+'.jpg'):null;
+const bon=h=>{try{const b=fs.readFileSync(DI+h+'.bin'),d=c.createDecipheriv('aes-256-gcm',key,b.subarray(0,12));d.setAAD(Buffer.from(h));d.setAuthTag(b.subarray(-16));const p=Buffer.concat([d.update(b.subarray(12,-16)),d.final()]),j=jpg(h);return p[0]===0xff&&p[1]===0xd8&&(!j||j.equals(p))}catch(e){return false}};
+const faire=need.filter(h=>!(fs.existsSync(DI+h+'.bin')&&bon(h))),manque=faire.filter(h=>!jpg(h));
+if(manque.length){console.error('Images manquantes ('+manque.length+') : '+manque.slice(0,8).map(h=>h+'.jpg').join(', ')+(manque.length>8?'…':'')+'. Donner le dossier d’images en dernier argument : rien n’est modifié.');process.exit(1)}
+for(const h of faire){const j=fs.readFileSync(SRC+'/'+h+'.jpg');if(!(j[0]===0xff&&j[1]===0xd8)){console.error('Pas un JPEG : '+h+'.jpg ; rien n’est modifié.');process.exit(1)}}
+if(need.length)fs.mkdirSync(DI,{recursive:true});
+for(const h of faire){const v=c.randomBytes(12),x=c.createCipheriv('aes-256-gcm',key,v);x.setAAD(Buffer.from(h));fs.writeFileSync(DI+h+'.bin',Buffer.concat([v,x.update(fs.readFileSync(SRC+'/'+h+'.jpg')),x.final(),x.getAuthTag()]))}
+let ote=0;if(fs.existsSync(DI)){for(const f of fs.readdirSync(DI))if(!need.includes(f.replace(/\.bin$/,''))||!f.endsWith('.bin')){fs.rmSync(DI+f,{recursive:true,force:true});ote++}if(!need.length)fs.rmSync(DI,{recursive:true,force:true})}
+if(need.length||ote)console.log('images : '+need.length+' dans la page, '+faire.length+' chiffrées, '+(need.length-faire.length)+' inchangées, '+ote+' retirées')}
 const e=c.createCipheriv('aes-256-gcm',key,iv);const ct=Buffer.concat([e.update(html,'utf8'),e.final(),e.getAuthTag()]);
 fs.writeFileSync(P+'data.json',JSON.stringify({salt:salt.toString('base64'),n:N,iv:iv.toString('base64'),ct:ct.toString('base64')}));
 fs.writeFileSync(P+'manifest.webmanifest',JSON.stringify({name:APP.nom,short_name:APP.nom,lang:'fr',start_url:'./',scope:'./',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[180,512].map(s=>({src:`icon-${s}.png`,sizes:`${s}x${s}`,type:'image/png'}))}));
@@ -20,7 +35,10 @@ fs.writeFileSync(P+'sw.js',`const C='${APP.cache}',F=['./','data.json','manifest
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-const net=fetch(r,{cache:'no-cache'}).then(async x=>{if(x.ok){const k=x.clone();await(await caches.open(C)).put(r,k)}return x});
+/* images chiffrées : leur nom est l'empreinte du contenu, donc le cache d'abord. Une mise en cache qui échoue
+   (stockage plein) ne doit jamais faire échouer la réponse. */
+if(/\\/img\\/[0-9a-f]+\\.bin$/.test(new URL(r.url).pathname)){e.respondWith(caches.open(C).then(k=>k.match(r).then(o=>o||fetch(r).then(x=>{if(x.ok)k.put(r,x.clone()).catch(()=>{});return x}))));return}
+const net=fetch(r,{cache:'no-cache'}).then(async x=>{if(x.ok){const k=x.clone();try{await(await caches.open(C)).put(r,k)}catch(e){}}return x});
 e.waitUntil(net.catch(()=>{}));
 e.respondWith((async()=>{const old=await(await caches.open(C)).match(r,{ignoreSearch:true});if(!old)return net;
 return Promise.race([net.then(x=>x.ok?x:old).catch(()=>old),new Promise(k=>setTimeout(()=>k(old),3000))])})())});

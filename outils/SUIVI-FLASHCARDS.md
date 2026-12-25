@@ -10,7 +10,7 @@ Dernière mise à jour : 25 décembre 2026.
 - **Fiches sources** : artefact « Sources Fiches EDN » (`sources/item-N.html`), sinon PDF fournis dans la conversation.
 - **Application** : ce dépôt, dossier `flashcards/` (version chiffrée). Mise à jour automatique chaque nuit à partir de l'artefact.
 - **Règle de création des cartes** : `outils/regle-flashcards.md`. C'est la référence.
-- **Outils** : `fusion.py` (remplace ou ajoute les cartes d'un item dans la page), `controle.js` (contrôle des cartes), `maj_flashcards.sh` (tests + fabrication de l'application), `pdf2txt.py` (PDF de fiche → texte balisé : gras, vert, étoiles), `essentiel_ensemble.py` et `mise_en_page.py` (présentation de la page, à réappliquer seulement si une autre conversation a réécrit la page).
+- **Outils** : `fusion.py` (remplace ou ajoute les cartes d'un item dans la page), `controle.js` (contrôle des cartes), `maj_flashcards.sh` (tests + fabrication de l'application), `pdf2txt.py` (PDF de fiche → texte balisé : gras, vert, étoiles), `ajout_images.py` (cartes-images « À regarder » : voir « Iconographie » dans `PASSATION.md`), `iconographie.py`, `essentiel_ensemble.py` et `mise_en_page.py` (présentation de la page, à réappliquer seulement si une autre conversation a réécrit la page).
 
 Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans ce dépôt.
 

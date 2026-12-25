@@ -6,4 +6,6 @@ Fabrication de l'application (aucun contenu ni mot de passe ici).
 
 Deuxième application, dans `flashcards/` : source dans `fc/src.html`, `fonts_fc.css` dans `fc/fonts.css`, puis `python3 tools/build_fc.py` et `node tools/pwa.js <dossier> flashcards`.
 
-`maj_flashcards.sh <index.html> <fichier mot de passe>` fait tout pour Flashcards (fabrication, tests, chiffrement), puis il reste à noter la version de la source dans `version_flashcards.txt`, publier, et contrôler avec `BABA_DIR=<dossier du mot de passe> node live_fc.js <adresse>`.
+`maj_flashcards.sh <index.html> <fichier mot de passe> [dossier d'images]` fait tout pour Flashcards (fabrication, tests, chiffrement de la page et des images, dans une copie : rien n'est modifié si un test échoue), puis il reste à noter la version de la source dans `version_flashcards.txt`, publier, et contrôler avec `BABA_DIR=<dossier du mot de passe> node live_fc.js <adresse>`.
+
+Iconographie (cartes-images « À regarder ») : `iconographie.py <entrée> <sortie>` ajoute la fonction à la page de l'artefact (une fois) ; `ajout_images.py <page entrée> <page sortie> <dossier d'images> <description.json>` convertit les captures et ajoute les cartes ; `node tools/pwa.js <dossier> flashcards <dossier d'images>` chiffre chaque image dans `<dossier>/img/<empreinte>.bin` (sans refaire celles qui y sont déjà et n'ont pas changé, en retirant celles qui ne servent plus) ; `icono.js <dossier du site>` teste le tout. Aucune image en clair dans le dépôt.

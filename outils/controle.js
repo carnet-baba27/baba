@@ -20,7 +20,7 @@ for(const it of items){const q={},r={};
     if(!plan(c)&&!liste(c)&&(n>MAXP||l>MAXL)){R.charge.push({k:c.id,l:L+` (${n} points, ${l} caractères)`,p:n*1000+l});par[cle(it)]=(par[cle(it)]||0)+1}
     if(!c.src)R.sansSource.push({k:c.id,l:L});
     const a=norm(c.q),b=norm(txt(c));
-    if(q[a])R.doublonQ.push({k:c.id,l:L+`  ↔  [${q[a]}]`});else q[a]=c.id;
+    if(c.img);else if(q[a])R.doublonQ.push({k:c.id,l:L+`  ↔  [${q[a]}]`});else q[a]=c.id;
     if(b.length>25){if(r[b])R.doublonR.push({k:c.id,l:L+`  ↔  [${r[b]}]`});else r[b]=c.id}}
   if(!it.nm&&!it.e&&(it.cards.length>3*med||it.cards.length<8))R.items.push({k:'item:'+it.n,l:`${nom(it)} : ${it.cards.length} cartes (médiane ${med})`})}
 R.charge.sort((a,b)=>b.p-a.p);
