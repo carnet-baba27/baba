@@ -22,7 +22,7 @@ Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans
 | 315 | Leucémies aiguës | 56 | Sources | |
 | 24 | Complications de la grossesse | 75 | Sources | |
 | 318 | Leucémie lymphoïde chronique | 34 | Sources | Nouvel item |
-| 319 | Lymphomes malins | 77 | Sources | Nouvel item ; dont 5 pièges des annales |
+| 319 | Lymphomes malins | 73 | Sources | Refait le 25/12/2026 après passage en vert d’une partie des lymphomes cutanés dans la fiche ; dont 5 pièges des annales ; + 12 cartes-images |
 | 296 | Agranulocytose médicamenteuse | 45 | Sources | Nouvel item ; carbimazole mis en évidence ; familles de médicaments sans le détail des molécules |
 | 212 | Hémogramme | 94 | Sources | Nouvel item ; dont 15 pièges |
 | 213 | Anémie | 113 | Sources | Nouvel item ; dont 14 pièges |
