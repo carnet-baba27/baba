@@ -11,6 +11,7 @@
 
 ## Toujours une carte
 2. Toute unité marquée ★ ou ●, y compris les « pièges classiques » de fin de fiche. Aucune exception.
+2 bis. Une marque posée sur un **titre de partie** dit que le thème tombe, pas que chaque paragraphe doit avoir sa carte : les unités placées sous ce titre et sans marque propre passent par le tri normal (motifs (a) à (k) et test du point 4). La marque d'une puce vaut pour ses sous-puces.
 3. Définitions, critères et seuils (valeur exacte, unité), urgences, interdictions, examens (premier, confirmation), signes de gravité, principe du traitement, prévention.
 
 ## Jamais de carte : seuls motifs autorisés
