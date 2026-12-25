@@ -54,6 +54,7 @@
 13 c. Regrouper par appareil (cardiovasculaire, neurologique, digestif…) en mettant les éléments du même groupe sur une ligne, **sans écrire le nom du groupe**.
 13 d. « Toutes voies », « TT cause », « TT symptomatique » suffisent : ne pas détailler ce que la personne sait déjà à ce stade de l'item.
 13 e. Pièges : si la bonne réponse est déjà écrite sur une carte (« régime normosodé »), ne pas ajouter l'erreur (« hyposodé = faute »). Un piège n'a sa ligne ou sa carte que s'il apporte quelque chose qui n'est écrit nulle part.
+13 e bis. Jamais de carte ni de ligne « quelles affirmations sont fausses ? » ou « X = faux » : écrire le vrai, en positif, sur la carte du sujet (ex. « DA : sans limite de validité », pas « valables 3 ans = faux »).
 13 f. Les pièges présentés comme de courtes situations cliniques (une situation → la conduite) sont gardés : ils se lisent en deux secondes. Ils ne comptent pas dans le nombre de cartes de l'item.
 13 g. Viser moins de cartes, pas plus : fusionner les cartes d'une ligne avec leur voisine, supprimer celles qui ne contiennent qu'une évidence ou une explication.
 
