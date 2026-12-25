@@ -22,6 +22,7 @@ Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans
 | 315 | Leucémies aiguës | 56 | Sources | |
 | 24 | Complications de la grossesse | 75 | Sources | |
 | 318 | Leucémie lymphoïde chronique | 34 | Sources | Nouvel item |
+| 319 | Lymphomes malins | 77 | Sources | Nouvel item ; dont 5 pièges des annales |
 | 296 | Agranulocytose médicamenteuse | 45 | Sources | Nouvel item ; carbimazole mis en évidence ; familles de médicaments sans le détail des molécules |
 | Essentiel soins palliatifs | Socle commun aux items 139 à 143 | 65 | PDF | Version complète (pas la version raccourcie) |
 | 139 | Soins palliatifs : repères, organisation | 33 | PDF | Seulement ce qui est propre à l'item |
@@ -34,7 +35,7 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 
 ## 3. Ce qui reste à faire
 
-- **Hématologie** (fiches dans Sources) : refaire 217, 220, 275, 316, 320 ; créer 212, 213, 214, 215, 216, 312, 313, 314, 317, 319. Puis un paquet « Spécial hémato : ne pas confondre » (une carte par question transversale, une ligne par maladie : examen du diagnostic, score, etc. ; uniquement ce qui est dans les fiches ; rien d'écrit en négatif).
+- **Hématologie** (fiches dans Sources) : refaire 217, 220, 275, 316, 320 ; créer 212, 213, 214, 215, 216, 312, 313, 314, 317 (319 fait). Puis un paquet « Spécial hémato : ne pas confondre » (une carte par question transversale, une ligne par maladie : examen du diagnostic, score, etc. ; uniquement ce qui est dans les fiches ; rien d'écrit en négatif).
 - **Autres items qui ont une fiche dans Sources** : à refaire matière par matière, à la demande.
 - **Items sans fiche dans Sources** (PDF à demander) : 28, 134 à 138, 229, 158, 333, 338, 339, 188, 203, 205, 209, 226, 359, 360, 321 à 327, 329, 330, 152, 154, 157, 170, Essentiel métabo.
 - Travailler par petits lots : la méthode consomme beaucoup.
@@ -70,4 +71,5 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - 318 : suivi sans traitement, « annuel » (cours) ou « tous les 6 mois » (annales) : les deux sont sur la carte.
 - 245 : délai « HSHC en moins de 15 min » gardé (délai, pas dose) ; doses « exigibles » retirées.
 - 142 : carte « LAT chez un nouveau-né, parents opposés » gardée dans l'item, en tension avec l'Essentiel.
+- 319 (à vérifier dans la fiche) : LH « cancer le plus fréquent chez les moins de 40 ans » ; IPI noté « age adjusted » alors que la liste (avec âge et sites extra-ganglionnaires) est celle de l'IPI classique ; « 70 % » attribué à la forme scléronodulaire ; deux formulations de « E » (Ann Arbor), toutes deux gardées.
 - BABA Infection : cinq situations de neutropénie fébrile ajoutées d'après la fiche 296 ; deux recoupent des cartes existantes avec une nuance.
