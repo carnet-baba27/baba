@@ -9,8 +9,9 @@ const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').no
 const items=[...D.items.map(x=>({...x,nm:0})),...((D.notions||{}).items||[]).map(x=>({...x,nm:1}))].map(x=>({...x,cards:(x.cards||[]).map(c=>({...c,a:Array.isArray(c.a)?c.a:[],bad:!Array.isArray(c.a)||!c.q}))}));
 const nom=i=>(i.nm?'Mes notions · ':i.e?'':'Item '+i.n+' ')+i.name,cle=i=>i.nm?'Mes notions':i.e?'Essentiel':/^[\d-]+$/.test(String(i.n))?'item '+i.n:'autre';
 const txt=c=>c.a.map(x=>x[1]).join(' '),plan=c=>/^plan\b/i.test(c.sec||'');
-/* étiologies et clinique : la liste doit rester complète sur une seule carte, ce n'est pas un défaut */
-const liste=c=>/etiolog|\bcauses?\b|clinique|\bsignes?\b|symptom|semiolog|tableau/.test(norm(c.q+' '+(c.sec||'')));
+/* étiologies, clinique, facteurs de risque, contre-indications, complications, effets indésirables :
+   la liste doit rester complète sur une seule carte, ce n'est pas un défaut */
+const liste=c=>/etiolog|\bcauses?\b|clinique|\bsignes?\b|symptom|semiolog|tableau|contre-indi|\bci\b|facteurs? |\bfdr\b|complication|effets? (indesirables?|secondaires?)|\bei\b/.test(norm(c.q+' '+(c.sec||'')));
 const R={charge:[],doublonQ:[],doublonR:[],sansSource:[],malformee:[],items:[]},par={};
 const fiches=items.filter(i=>!i.nm&&!i.e),tailles=fiches.map(i=>i.cards.length).sort((a,b)=>a-b),med=tailles[tailles.length>>1]||0;
 for(const it of items){const q={},r={};
@@ -23,7 +24,7 @@ for(const it of items){const q={},r={};
     if(b.length>25){if(r[b])R.doublonR.push({k:c.id,l:L+`  ↔  [${r[b]}]`});else r[b]=c.id}}
   if(!it.nm&&!it.e&&(it.cards.length>3*med||it.cards.length<8))R.items.push({k:'item:'+it.n,l:`${nom(it)} : ${it.cards.length} cartes (médiane ${med})`})}
 R.charge.sort((a,b)=>b.p-a.p);
-const T=[['charge',`Cartes trop chargées (plus de ${MAXP} points ou plus de ${MAXL} caractères, hors plans, étiologies et clinique)`],['doublonQ','Même question deux fois dans un item'],['doublonR','Même réponse deux fois dans un item'],['sansSource','Cartes sans source'],['malformee','Cartes mal formées'],['items','Items au nombre de cartes inhabituel']];
+const T=[['charge',`Cartes trop chargées (plus de ${MAXP} points ou plus de ${MAXL} caractères, hors plans et listes à garder complètes)`],['doublonQ','Même question deux fois dans un item'],['doublonR','Même réponse deux fois dans un item'],['sansSource','Cartes sans source'],['malformee','Cartes mal formées'],['items','Items au nombre de cartes inhabituel']];
 const total=items.reduce((n,i)=>n+i.cards.length,0);
 const etat=out+'/controle-etat.json';let avant=null;try{avant=JSON.parse(fs.readFileSync(etat,'utf8'))}catch(e){}
 const now=Object.fromEntries(T.map(([k])=>[k,R[k].map(x=>x.k)]));
