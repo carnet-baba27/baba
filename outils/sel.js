@@ -10,7 +10,14 @@ for(const t of [...new Set(D.map(x=>x.t))]){const all=D.filter(x=>x.t===t),I=all
   await q('sub',s);await chk(g,s);A.equal(await p.locator('[data-k=sec]').count(),0);
   await q('it',g[0].n);await chk(g.slice(1),s+' moins un');await q('sub',s);await chk(g,s+' complet');
   const o=I.find(x=>x.s!==s);await q('it',o.n);await chk([...g,o],s+' plus un');await p.reload();await chk([...g,o],'apres reouverture');await q('sub',s);await chk([o]);A(await p.locator('[data-k=sec]').count()>1);await q('it','');await chk(I)}
- if(E){await q('it',I[0].n);await q('it',E.n);await chk([E],'essentiel seul');await q('it',I[1].n);await chk([I[1]]);await q('it',E.n);await q('it',E.n);await chk(I)}}
+ if(E){const ord=()=>p.evaluate(()=>{const k=deck.findIndex(c=>!c.it.e);return deck[0].it.e&&deck.slice(k).every(c=>!c.it.e)&&deck.slice(k).map(c=>c.it.n).filter((n,j,a)=>n!==a[j-1]).join()});
+  // l'Essentiel se combine avec des items et passe en premier ; seul, il se révise seul
+  await q('it',I[0].n);await q('it',E.n);await chk([I[0],E],'essentiel + un item');A.equal(await ord(),I[0].n);
+  await q('it',I[0].n);await chk([E],'essentiel seul');await q('it',E.n);await chk(I,'retour à tous les items');
+  await q('it','*');await chk(all,'essentiel puis tous les items');A.equal(await ord(),I.map(x=>x.n).join(),'ordre du cours après l essentiel');
+  await p.reload();await chk(all,'gardé à la réouverture');A.equal(await ord(),I.map(x=>x.n).join());
+  A.match(await p.innerText('#selt'),/Essentiel \+ tous les items/);await p.click('#openfs');A(await p.evaluate(()=>!!deck[i].it.e),'le plein écran commence par l essentiel');await p.keyboard.press('Escape');
+  await q('it','*');await chk(I,'second appui : retour à tous les items');await q('it','');await chk(I)}}
 // ancien reglage enregistre (un seul item)
 await p.evaluate(n=>localStorage.setItem('flashcards-edn',JSON.stringify({it:n})),D.at(-1).n);await p.reload();await chk([D.at(-1)]);
 A.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);A.deepEqual(err,[]);
