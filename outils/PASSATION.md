@@ -24,6 +24,10 @@ Une seule tâche doit exister. Nom : « MAJ Flashcards EDN », chaque jour vers 
 7. `node outils/controle.js <index.html> <dossier local hors dépôt>` : le détail reste hors du dépôt.
 8. Répondre en français simple : cartes et items avant/après, items ajoutés, problèmes ; le contrôle seulement s'il y a du nouveau.
 
+## Mise à jour immédiate, demandée depuis une autre conversation
+
+Envoyer un message (`send_message`) à la conversation tableau de bord, c'est-à-dire la conversation rattachée à la tâche « MAJ Flashcards EDN » (champ `persistent_session_id`, via `list_triggers`) : elle fait la mise à jour et répond quand c'est en ligne. Ne pas lancer la tâche à la main depuis une autre conversation (`fire_trigger`) : le lancement peut partir dans une conversation neuve, sans le dépôt ni le mot de passe. Ne jamais envoyer le mot de passe.
+
 ## Les deux applications
 
 - **Flashcards** : dossier `flashcards/`. Pas de révision espacée par jours, pas de mélange, « Revoir mes erreurs », manette, signalement avec motif, point par point.
