@@ -85,6 +85,7 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - 245 : délai « HSHC en moins de 15 min » gardé (délai, pas dose) ; doses « exigibles » retirées.
 - 142 : carte « LAT chez un nouveau-né, parents opposés » gardée dans l'item, en tension avec l'Essentiel.
 - 319 (à vérifier dans la fiche) : LH « cancer le plus fréquent chez les moins de 40 ans » ; IPI noté « age adjusted » alors que la liste (avec âge et sites extra-ganglionnaires) est celle de l'IPI classique ; « 70 % » attribué à la forme scléronodulaire ; deux formulations de « E » (Ann Arbor), toutes deux gardées.
-- Hématologie, contradictions entre fiches ou dans une fiche : DRESS 2 à 6 semaines (217) ou 9 à 15 jours (220) ; score de CIVD « > 5 » ou « ≥ 5 » (216, carte : ≥ 5) ; myélofibrose après TE ≥ 20 ans ou 10 à 20 ans (317) ; vaccin pneumocoque, deux schémas (275) ; IEC contre-indiqué toujours ou si déshydraté (320).
+- Hématologie, contradictions entre fiches ou dans une fiche : score de CIVD « > 5 » ou « ≥ 5 » (216, carte : ≥ 5) ; myélofibrose après TE ≥ 20 ans ou 10 à 20 ans (317) ; vaccin pneumocoque, deux schémas (275) ; IEC contre-indiqué toujours ou si déshydraté (320).
+- DRESS : tranché par l'utilisatrice, **2 à 6 semaines** sur toutes les cartes (la fiche 220 dit encore 9 à 15 jours : ne pas reprendre ce délai).
 - 213 : « PUVAthérapie » du nouveau-né ictérique dans la fiche, « photothérapie » sur la carte (seul écart volontaire).
 - BABA Infection : cinq situations de neutropénie fébrile ajoutées d'après la fiche 296 ; deux recoupent des cartes existantes avec une nuance.
