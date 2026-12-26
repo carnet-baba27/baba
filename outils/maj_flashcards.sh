@@ -12,7 +12,7 @@ PAGE=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 MDP=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/tools" "$W/fc"
-cp "$ICI"/*.py "$ICI"/*.js "$W/tools/"; cp "$ICI/fonts_fc.css" "$W/fc/fonts.css"
+cp "$ICI"/*.py "$ICI"/*.js "$W/tools/"; cp "$ICI/page_sensei.html" "$W/tools/"; cp "$ICI/fonts_fc.css" "$W/fc/fonts.css"
 cp "$PAGE" "$W/fc/src.html"; cp "$MDP" "$W/mot-de-passe.txt"
 export BABA_DIR="$W"; cd "$W"
 python3 tools/build_fc.py
@@ -22,15 +22,21 @@ timeout 55 node tools/tf.js 'iPhone 13' & B=$!
 timeout 55 node tools/rl.js 0/3 & C=$!
 timeout 55 node tools/rl.js 1/3 & C2=$!
 timeout 55 node tools/rl.js 2/3 & C3=$!
-timeout 55 node tools/sel.js & E=$!
 timeout 55 node tools/opt.js & F=$!
 timeout 55 node tools/notions.js & G=$!
 # version chiffrée (page + images) dans la copie
 timeout 40 node tools/pwa.js "$W/site" flashcards ${IMG:+"$IMG"} & H=$!
-R=0; wait $A || R=1; wait $B || R=1; wait $C || R=1; wait $C2 || R=1; wait $C3 || R=1; wait $E || R=1; wait $F || R=1; wait $G || R=1; wait $H || R=1
+R=0; wait $A || R=1; wait $B || R=1; wait $C || R=1; wait $C2 || R=1; wait $C3 || R=1; wait $F || R=1; wait $G || R=1; wait $H || R=1
 # test de l'iconographie sur la copie chiffrée, après les autres (moins de charge en même temps)
 [ $R = 0 ] && { timeout 150 node tools/icono.js "$W/site" || R=1; }
-[ $R = 0 ] && { timeout 60 node tools/atb.js || R=1; }
+# deuxième vague : le reste, en même temps
+[ $R = 0 ] && {
+  timeout 90 node tools/sel.js & A=$!
+  timeout 60 node tools/atb.js & B=$!
+  timeout 60 node tools/parcours.js & C=$!
+  timeout 60 node tools/opt.js 'iPhone 13' & E=$!
+  timeout 60 node tools/geste.js & F=$!
+  wait $A || R=1; wait $B || R=1; wait $C || R=1; wait $E || R=1; wait $F || R=1; }
 [ $R = 0 ] || { echo 'TESTS EN ECHEC : rien n’est modifié.'; exit 1; }
 ! grep -rqF "$(cat "$MDP")" "$W/site" "$ICI" || { echo 'MOT DE PASSE EN CLAIR : rien n’est modifié.'; exit 1; }
 rm -rf "$DEPOT/flashcards/img"; cp -R "$W/site/." "$DEPOT/flashcards/"

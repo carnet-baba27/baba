@@ -2,15 +2,15 @@
 
 Ce document sert de mémoire. Une nouvelle conversation peut reprendre le travail en lisant ce fichier et `regle-flashcards.md` (même dossier).
 
-Dernière mise à jour : 25 décembre 2026.
+Dernière mise à jour : 26 décembre 2026 (nouveau design : voir `PASSATION.md`).
 
 ## 1. Où sont les choses
 
-- **Cartes** : dans l'artefact « Flashcards EDN » (page unique, les cartes sont dans le bloc `<script id="data">`).
+- **Cartes** : dans l'artefact « Sensei », ex-« Flashcards EDN » (page unique, les cartes sont dans le bloc `<script id="data">`).
 - **Fiches sources** : artefact « Sources Fiches EDN » (`sources/item-N.html`), sinon PDF fournis dans la conversation.
 - **Application** : ce dépôt, dossier `flashcards/` (version chiffrée). Mise à jour automatique chaque nuit à partir de l'artefact.
 - **Règle de création des cartes** : `outils/regle-flashcards.md`. C'est la référence.
-- **Outils** : `fusion.py` (remplace ou ajoute les cartes d'un item dans la page), `controle.js` (contrôle des cartes), `maj_flashcards.sh` (tests + fabrication de l'application), `pdf2txt.py` (PDF de fiche → texte balisé : gras, vert, étoiles), `ajout_images.py` (cartes-images « À regarder » : voir « Iconographie » dans `PASSATION.md`), `iconographie.py`, `essentiel_ensemble.py` et `mise_en_page.py` (présentation de la page, à réappliquer seulement si une autre conversation a réécrit la page).
+- **Outils** : `fusion.py` (remplace ou ajoute les cartes d'un item dans la page), `controle.js` (contrôle des cartes), `maj_flashcards.sh` (tests + fabrication de l'application), `pdf2txt.py` (PDF de fiche → texte balisé : gras, vert, étoiles), `ajout_images.py` (cartes-images « À regarder » : voir « Iconographie » dans `PASSATION.md`), `design.py` (présentation actuelle, avec `page_sensei.html`). `iconographie.py`, `essentiel_ensemble.py`, `mise_en_page.py` et `antibio.py` datent de l'ancienne page : ne plus s'en servir.
 
 Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans ce dépôt.
 

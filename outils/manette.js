@@ -41,6 +41,7 @@
   }
   /* renvoie true si le bouton a servi */
   function input(tok, label, def){
+    if(learning && (isFs() || !box.open || !box.offsetParent)){ learning = null; render(); }
     if(learning){
       for(const k in map) if(map[k].tok === tok) delete map[k];
       map[learning] = { tok, label }; learning = null; save(); render();

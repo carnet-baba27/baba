@@ -79,7 +79,7 @@
     const t = 'Cartes à corriger dans Flashcards EDN :\n' + Object.keys(sig).map(k => `- [${k}] ${sig[k].it} · ${sig[k].q}${sig[k].s || (BY[k] && BY[k].src) ? ' | ' + (sig[k].s || BY[k].src) : ''}${motifs(sig[k]).length ? ' (' + motifs(sig[k]).join(' ; ').toLowerCase() + ')' : ''}${sig[k].m ? ' → ' + sig[k].m : ''}`).join('\n');
     navigator.clipboard ? navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copié ✓'; }, () => prompt('Copiez ce texte', t)) : prompt('Copiez ce texte', t);
   });
-  const active = () => isFs() || view === 'one';
+  const active = () => isFs();
 
   function grade(g){
     const c = deck[i];
@@ -109,7 +109,7 @@
     const c = deck[i]; if(!c || !c.it.nm || !active()) return;
     const on = !pauses[c.id], h = { id: c.id, pause: on ? 'on' : 'off', deck, i };
     pause(c.id, on);
-    if(on !== (f.st === 'pause')){ deck = deck.slice(); deck.splice(i, 1); if(i >= deck.length) i = 0; }
+    if(on !== (!rq && f.st === 'pause')){ deck = deck.slice(); deck.splice(i, 1); if(i >= deck.length) i = 0; }
     h.after = deck; hist.push(h); back = false; state(); draw();
     if(isFs() && !deck.length && !review) closefs();
   }
@@ -117,21 +117,19 @@
 
   const rv = document.createElement('button');
   rv.className = 'pill'; rv.id = 'review';
-  $('modes').append(rv);
+  rv.className = 'bt'; $('b2').append(rv); /*ORGA*/
   rv.addEventListener('click', () => {
-    hist = []; review = true; deck = errs(); i = 0; back = false; opener = rv;
-    $('fs').hidden = false; $('app').inert = true; document.body.style.overflow = 'hidden';
-    drawfs(); $('fs').focus();
+    hist = []; review = revue = true; deck = errs(); i = 0; ouvrir(rv);
   });
 
   /* manette réglée pour noter : pas besoin des boutons à l'écran */
   const auto = () => { try{ const m = JSON.parse(localStorage.getItem('flashcards_manette_v1')) || {}; return !!(m.ok && m.mid && m.ko); }catch(e){ return false; } };
   const bar = el => { if(!el) return; const c = deck[i];
-    el.innerHTML = c && back && !auto() ? G.map(([g, l]) => `<button class="nt nt-${g}" data-m="${g}">${l}</button>`).join('') : ''; };
+    el.innerHTML = c && back && boutons() && (btn || !auto()) ? G.map(([g, l]) => `<button class="nt nt-${g}" data-m="${g}">${l}</button>`).join('') : ''; };
   const bpp = document.createElement('button');
-  bpp.className = 'pill plain'; bpp.id = 'points'; bpp.textContent = 'Point par point';
+  bpp.className = 'sw'; bpp.id = 'points'; bpp.textContent = 'Point par point';
   bpp.setAttribute('aria-pressed', pp);
-  const outils = document.createElement('span'); outils.className = 'outils'; document.querySelector('.meta').append(outils); outils.append(bpp); if($('shuffle')) $('shuffle').hidden = true; /* toujours l'ordre du cours */
+  const outils = document.createElement('span'); outils.className = 'outils'; $('regpts').append(outils); outils.append(bpp); if($('shuffle')) $('shuffle').hidden = true; /* toujours l'ordre du cours */
   bpp.addEventListener('click', () => { pp = !pp; try{ localStorage.setItem(PP, pp ? '1' : '0'); }catch(e){} bpp.setAttribute('aria-pressed', pp); back = false; draw(); });
   flip = function(){ if(reste()) vus++; else { back = !back; vus = 1; } draw(); };
   const draw0 = draw, drawfs0 = drawfs, state0 = state, go0 = go, close0 = closefs;
@@ -145,19 +143,19 @@
     $('fsn').textContent = deck.length ? deck.length + (deck.length > 1 ? ' restantes' : ' restante') : '';
     if(!deck.length){ $('fs').classList.remove('back'); $('fstag').innerHTML = ''; $('fsprog').style.width = '100%'; $('fsin').innerHTML = '<div class="empty">Terminé, plus d’erreur à reprendre</div>'; }
   };
-  state = function(){ state0(); const n = errs().length; rv.textContent = `Revoir mes erreurs (${n})`; rv.disabled = !n; };
+  state = function(){ state0(); const n = errs().length; rv.textContent = `Revoir mes erreurs (${n})`; rv.disabled = rv.hidden = !n; };
   go = function(d){ hist = []; go0(d); };
   setMark = grade;
   /* pause de tout un sujet (bouton de l'artefact) : gardée sur l'appareil, les notes sont conservées */
   save = (id, v) => { if(BY[id] && BY[id].it.nm) pause(id, v === 'pause'); };
-  const end = () => { if(review){ review = false; hist = []; build(); } state(); };
+  const end = () => { review = false; hist = []; state(); draw(); };
   closefs = function(){ close0(); end(); };
   $('fsx').addEventListener('click', end);
 
   window.mntAdapter = {
     ls: 'flashcards_manette_v1', isFs,
     extra: [['flag', 'Signaler la carte'], ['pause', 'Mettre en pause (Mes notions)']],
-    place(box){ $('app').append(box, boite); },
+    place(box){ $('regend').append(boite, box); },
     run(a){
       if(a === 'exit'){ if(!isFs()) return false; closefs(); return true; }
       if(!active() || (!deck.length && !hist.length)) return isFs();
