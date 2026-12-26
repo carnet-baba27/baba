@@ -48,7 +48,7 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 ## 3. Ce qui reste à faire
 
 - **Hématologie** : terminée le 25 décembre 2026 (212 à 217, 220, 275, 296, 315 à 320, et le paquet « Spécial hémato »).
-- **312, 313, 314** (tumeurs du sein, du testicule, de la vessie) : cartes à créer, fiches dans Sources (ils étaient classés par erreur en hématologie).
+- **312, 313, 314** (tumeurs du sein, du testicule, de la vessie) : cartes de cours à créer (images « À regarder » déjà en place), fiches dans Sources (ils étaient classés par erreur en hématologie).
 - **Autres items qui ont une fiche dans Sources** : à refaire matière par matière, à la demande.
 - **Items sans fiche dans Sources** (PDF à demander) : 28, 134 à 138, 229, 158, 333, 338, 339, 188, 203, 205, 209, 226, 359, 360, 321 à 327, 329, 330, 152, 154, 157, 170, Essentiel métabo.
 - Travailler par petits lots : la méthode consomme beaucoup.

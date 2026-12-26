@@ -1,0 +1,6 @@
+{
+ "cedef": {"noms": ["Dermatologie", "CEDEF", "DERM", "Derm"], "src": "Dermatologie (CEDEF)"},
+ "copath": {"noms": ["Anatomie et cytologie pathologiques", "Anatomie pathologique", "Anatomopathologie", "Anapath", "CoPath", "ANAPATH", "COPATH"], "src": "CoPath"},
+ "imagerie": {"sans_figure": true},
+ "annales-dermato": {"sans_figure": true}
+}

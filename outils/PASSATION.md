@@ -42,6 +42,24 @@ Une seule tâche doit exister. Nom : « MAJ Flashcards EDN », chaque jour vers 
 - Formats des captures : PNG, JPEG, WebP, TIFF (gris 16 bits ramené à 8 bits) ; HEIC seulement si `pillow_heif` est installé, sinon message « format non lu ».
 - Test : `icono.js` (lancé par `maj_flashcards.sh` après les autres tests) ; il passe aussi quand la page n'a aucune image ou une seule. Il couvre iPad portrait et paysage, iPhone portrait et paysage, le retour du réseau et le stockage plein.
 
+## Tâche mensuelle : images de Sensei
+
+Tâche programmée « Images de Sensei », le 3 de chaque mois à 2 h 52 (heure de Paris), rattachée à la conversation tableau de bord ; la mise à jour de 4 h 45 suit. À recréer si on change de conversation. Elle est différente de « Images du Dojo » (le 2, conversation neuve), qui ne s'occupe que du Dojo.
+
+But : une figure de la banque **Iconographie EDN** va dans Sensei quand la rubrique « 📷 À regarder » d'une fiche (**Sources Fiches EDN**) la cite. Un collège sans fiche attend dans la banque (il sert déjà au Dojo) ; ce n'est pas une anomalie. Banque et fiches sont en lecture seule.
+
+1. **Quelque chose a changé ?** Comparer les versions des artefacts Iconographie EDN et Sources Fiches EDN avec `version_banque` et `version_fiches` de `outils/liaison_images.json`. Les deux identiques → une ligne, fin.
+2. **Télécharger** la page actuelle de Sensei, toutes les fiches `sources/item-*.html`, et de la banque `colleges.json` et chaque `<collège>/index.json`.
+3. **Bilan** : `python3 -I outils/liaison_images.py bilan <page> <fiches> <banque> <sortie>`. S'il demande des paquets, les télécharger dans `<banque>/paquets/` et relancer. S'il signale un nouveau collège, le déclarer dans `outils/colleges_images.json` (tous les noms par lesquels les fiches le citent ; `sans_figure` si ses images n'ont pas de numéro) et relancer.
+4. **Relire chaque image proposée, à l'œil** : l'image montre bien ce que dit la fiche ET la légende du livre. Réécrire la réponse `a` de `description.json` : le diagnostic d'abord, court, puis les signes de la fiche ; corriger les coquilles de la légende. Une phrase de fiche qui couvre plusieurs figures est à répartir (chaque carte ne garde que ce que son image montre). Légende et image en désaccord : décrire l'image et le dire. Fiche double (114-164) : choisir l'item (`items_possibles`). Item absent de Sensei : ajouter `nom`, `theme`, `sub` lus dans le Planning (collection `items`). Doute sur l'image ou l'item : ne pas l'ajouter, la lister. Une image à ne jamais mettre va dans `ecartees` de `liaison_images.json`.
+5. **Images sans numéro de figure** (imagerie, annales) signalées comme nouvelles : les rattacher par le diagnostic, selon « Iconographie : rattacher de nouvelles images », avec une seconde relecture ; les généralités restent dans la banque.
+6. **Ajouter et tester** : `ajout_images.py`, puis `maj_flashcards.sh` (« PRET A PUBLIER » obligatoire). Relancer le bilan sur la nouvelle page : il doit afficher 0 à ajouter (sauf douteuses).
+7. **Mettre à jour** l'artefact Sensei (page + nouvelles `img/*.jpg`, en partant de sa version actuelle), puis l'application comme la nuit (version, commit, push, vérification en ligne).
+8. **Noter** : `liaison_images.py fini <page finale> <fiches> <banque> <version fiches> <version banque>`, commit et push de `liaison_images.json`. Seulement si tout a réussi : sinon les anciennes versions restent, et le passage suivant recommence. Une carte retirée ensuite de Sensei ne revient pas.
+9. **Compte rendu** court : images ajoutées par item, figures citées mais absentes de la banque, douteuses, collèges en attente.
+
+Le mois d'un nouveau collège, ou si l'utilisatrice le demande, on peut faire ce passage tout de suite, sans attendre le 3. Une carte n'est jamais retirée par cette tâche.
+
 ## Mise à jour immédiate, demandée depuis une autre conversation
 
 Envoyer un message (`send_message`) à la conversation tableau de bord, c'est-à-dire la conversation rattachée à la tâche « MAJ Flashcards EDN » (champ `persistent_session_id`, via `list_triggers`) : elle fait la mise à jour et répond quand c'est en ligne. Ne pas lancer la tâche à la main depuis une autre conversation (`fire_trigger`) : le lancement peut partir dans une conversation neuve, sans le dépôt ni le mot de passe. Ne jamais envoyer le mot de passe.
