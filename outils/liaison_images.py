@@ -6,6 +6,8 @@ usage :
   liaison_images.py fini <page Sensei finale> <dossier des fiches> <dossier banque> [version fiches] [version banque]
       note ce qui est lié dans liaison_images.json (dans ce dossier) : une carte que l'utilisatrice fait retirer ensuite ne revient pas
 Dans liaison_images.json, "ecartees" : {"<item>|<collège>|<figure>": "raison"} pour une figure à ne jamais ajouter (sans texte de cours).
+"par_item": true dans colleges_images.json = livre dont les figures repartent à 1 à chaque chapitre (« fig. 4 » et non « 21.4 ») :
+la figure est cherchée par son numéro (champ "num" de l'index) parmi les images des items de la fiche ; plusieurs candidates = à choisir à l'œil.
 Un collège de la banque est reconnu par ses noms dans colleges_images.json : y ajouter chaque nouveau collège.
 Ne modifie jamais ni la page, ni les fiches, ni la banque, et ne retire jamais une carte."""
 import sys,re,json,os,glob,html,base64
@@ -22,17 +24,22 @@ def segments(p):
         if '📷' in x and re.search('à regarder',x,re.I):
             for y in x[x.index('📷'):].split(' · '): yield re.sub(r'^📷\s*À regarder\s*:?\s*','',y,flags=re.I).strip()
 NUM=r'\d{1,2}\.\d{1,2}'
-def citations(y,noms):
+def citations(y,noms,par_item=()):
     """[(collège, figure)] et noms de collèges cités sans numéro"""
     al=[(n,c) for c,ns in noms.items() for n in ns]; al.sort(key=lambda a:-len(a[0]))
     R=re.compile('(?P<col>(?<![\\w])(?:'+'|'.join(re.escape(n) for n,_ in al)+')(?![\\w]))'
       r'|(?P<autre>[A-ZÉ][\w.’\'-]*(?:[ -][\w.’\'-]+){0,3}?\s*\(?(?:(?:[Ff]ig|tab|vid[ée]o|ZAP)\w*\.?|p\.|[PFT]-)\s*\d*)'
-      r'|(?P<suite>;(?=\s*(?:[Ff]igs?\.?\s*)?\d))|(?P<fin>;)|(?P<rg>'+NUM+r'\s*(?:à|–|-)\s*'+NUM+')|(?P<n>'+NUM+r'(?:\s?[A-H](?![\w’\']))?)|(?P<v>(?:Vignette|QRM)\s+\d+(?:-\d+)?)')
+      r'|(?P<suite>;(?=\s*(?:[Ff]igs?\.?\s*)?\d))|(?P<fin>;)|(?P<rg>'+NUM+r'\s*(?:à|–|-)\s*'+NUM+')|(?P<n>'+NUM+r'(?:\s?[A-H](?![\w’\']))?)|(?P<v>(?:Vignette|QRM)\s+\d+(?:-\d+)?)'
+      r'|(?P<pg>\bp\.\s*\d+(?:\s*[-–]\s*\d+)?)|(?P<ri>(?<![\w.,])\d{1,2}\s*(?:à|–|-)\s*\d{1,2}(?![\w.]))|(?P<i>(?<![\w.,])\d{1,2}[a-d]?(?![\w.]))')
     cur=None;out=[];vus=[]
     for m in R.finditer(y):
         k=m.lastgroup;t=m[0]
         if k=='col': cur=dict(al)[t];vus.append([cur,0])
         elif k in('autre','fin'): cur=None
+        elif cur in par_item and k in('ri','i') and re.search(r'(?:[Ff]igs?\.?|,|;|\bet|\bà)\s*$',y[:m.start()]):
+            vus[-1][1]=1
+            if k=='i': out.append((cur,t))
+            else: a,b=map(int,re.findall(r'\d+',t));out+=[(cur,str(j)) for j in range(a,b+1)]
         elif cur and k in('rg','n','v'):
             vus[-1][1]=1
             if k=='rg':
@@ -49,16 +56,18 @@ def contexte(page,fiches,banque):
             m=re.match(r'\.(\d+)\s+(.*)',r.get('legende',''))
             if m and re.fullmatch(r'\d+',r.get('figure','')): r['figure']+='.'+m[1];r['legende']=m[2]
             r.setdefault('figure','')
+            if r.get('num') and r.get('items'): r['figure']=r['num']+(f" ({r['chapitre']})" if r.get('chapitre') else '')
     noms={c:v['noms'] for c,v in cfg.items() if v.get('noms') and c in idx}
+    pi={c for c,v in cfg.items() if v.get('par_item')}
     D=donnees(page);par={i['n']:i for i in D['items']};F=sorted(glob.glob(fiches+'/item-*.html'));assert F,'aucune fiche'
     C=[]
     for f in F:
         ns=re.findall(r'\d+',os.path.basename(f))
         for y in segments(f):
-            cit,sans=citations(y,noms);vu=set()
+            cit,sans=citations(y,noms,pi);vu=set()
             for c,fig in cit:
                 if (c,fig) in vu: continue
-                vu.add((c,fig));B=[r for r in idx[c] if r['figure']==fig or nu(r['figure'])==fig]
+                vu.add((c,fig));B=[r for r in idx[c] if (set(ns)&set(r['items']) and re.fullmatch(re.escape(fig)+'[a-d]?',r.get('num',''))) ] if c in pi else [r for r in idx[c] if r['figure']==fig or nu(r['figure'])==fig]
                 C.append({'items':ns,'col':c,'fig':fig,'texte':y,'banque':B})
             C+=[{'items':ns,'col':c,'fig':None,'texte':y,'banque':[]} for c in sans]
     lies={(i['n'],re.sub(r'\s+',' ',c['src'])) for i in D['items'] for c in i['cards'] if c.get('img')}
@@ -80,7 +89,7 @@ def bilan(page,fiches,banque,sortie):
             elif cle not in add:
                 txt=re.sub(r'\s*(→\s*)?\([^()]*(?:[Ff]ig|p\.|LISA|LiSA)[^()]*\)','',c['texte']);txt=re.sub(r'\s*→\s*(fiche LISA|[A-ZÉ][\w-]+(?: [\w-]+)* fig).*','',txt)
                 t=' '.join(re.findall(r'★+|●+|\bECN\b',txt));txt=re.sub(r'\s*(★+|●+|\bECN\b)','',txt).strip(' .;:→')
-                add[cle]={'item':c['items'][0],'items_possibles':c['items'],'image':f"images/{r['img']}",'src':src,'a':[txt,[1,r['legende']]],'t':t,'fiche':c['texte'],'legende':r['legende'],'a_relire':True,'nouvel_item':not any(n in par for n in c['items'])}
+                add[cle]={'item':c['items'][0],'items_possibles':c['items'],'image':f"images/{r['img']}",'src':src,'a':[txt,[1,r['legende']]],'t':t,'fiche':c['texte'],'legende':r['legende'],'a_relire':True,**({'plusieurs_candidates':len(c['banque'])} if c['col'] in {k for k,v in cfg.items() if v.get('par_item')} and len(c['banque'])>1 else {}),'nouvel_item':not any(n in par for n in c['items'])}
                 paquets.setdefault(r['paquet'],[]).append(r['img'])
     manq=[]
     for p,L in sorted(paquets.items()):

@@ -18,6 +18,10 @@
   "194|copath|28.1",
   "194|copath|28.2",
   "194|copath|28.3",
+  "200|ortho|1",
+  "200|ortho|2",
+  "200|ortho|3",
+  "200|ortho|4",
   "215|cedef|17.1",
   "215|cedef|17.2",
   "215|cedef|17.3",
@@ -81,5 +85,5 @@
   "annales-dermato": 23
  },
  "version_fiches": "1798209436-a025",
- "version_banque": "1798303686-fafb"
+ "version_banque": "1798304643-03a1"
 }
