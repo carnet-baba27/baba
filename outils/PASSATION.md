@@ -44,7 +44,7 @@ Une seule tâche doit exister. Nom : « MAJ Flashcards EDN », chaque jour vers 
 
 ## Tâche mensuelle : images de Sensei
 
-Tâche programmée « Images de Sensei », le 3 de chaque mois à 2 h 52 (heure de Paris), rattachée à la conversation tableau de bord ; la mise à jour de 4 h 45 suit. À recréer si on change de conversation. Elle est différente de « Images du Dojo » (le 2, conversation neuve), qui ne s'occupe que du Dojo.
+Tâche programmée « Images de Sensei », le premier dimanche du mois à 23 h 23 (heure de Paris), rattachée à la conversation tableau de bord ; la mise à jour de 4 h 45 suit. Choix de l'utilisatrice : la tâche est prenante, elle passe donc un dimanche, juste avant la réinitialisation de la limite hebdomadaire (lundi matin). Un cron ne sait pas dire « premier dimanche » : la tâche se réveille chaque dimanche et s'arrête en une ligne si le jour n'est pas entre 1 et 7. Travailler en économisant, sans workflow. À recréer si on change de conversation. Elle est différente de « Images du Dojo » (le 2, conversation neuve), qui ne s'occupe que du Dojo.
 
 But : une figure de la banque **Iconographie EDN** va dans Sensei quand la rubrique « 📷 À regarder » d'une fiche (**Sources Fiches EDN**) la cite. Un collège sans fiche attend dans la banque (il sert déjà au Dojo) ; ce n'est pas une anomalie. Banque et fiches sont en lecture seule.
 
@@ -58,7 +58,7 @@ But : une figure de la banque **Iconographie EDN** va dans Sensei quand la rubri
 8. **Noter** : `liaison_images.py fini <page finale> <fiches> <banque> <version fiches> <version banque>`, commit et push de `liaison_images.json`. Seulement si tout a réussi : sinon les anciennes versions restent, et le passage suivant recommence. Une carte retirée ensuite de Sensei ne revient pas.
 9. **Compte rendu** court : images ajoutées par item, figures citées mais absentes de la banque, douteuses, collèges en attente.
 
-Le mois d'un nouveau collège, ou si l'utilisatrice le demande, on peut faire ce passage tout de suite, sans attendre le 3. Une carte n'est jamais retirée par cette tâche.
+Le mois d'un nouveau collège, ou si l'utilisatrice le demande, on peut faire ce passage tout de suite, sans attendre. Une carte n'est jamais retirée par cette tâche.
 
 ## Mise à jour immédiate, demandée depuis une autre conversation
 
