@@ -46,10 +46,10 @@ Une seule tâche doit exister. Nom : « MAJ Flashcards EDN », chaque jour vers 
 
 Envoyer un message (`send_message`) à la conversation tableau de bord, c'est-à-dire la conversation rattachée à la tâche « MAJ Flashcards EDN » (champ `persistent_session_id`, via `list_triggers`) : elle fait la mise à jour et répond quand c'est en ligne. Ne pas lancer la tâche à la main depuis une autre conversation (`fire_trigger`) : le lancement peut partir dans une conversation neuve, sans le dépôt ni le mot de passe. Ne jamais envoyer le mot de passe.
 
-## Les deux applications
+## Les applications
 
 - **Flashcards** : dossier `flashcards/`. Pas de révision espacée par jours, pas de mélange, « Revoir mes erreurs », manette, signalement avec motif, point par point, iconographie (images chiffrées).
-- **BABA Infection** : racine du dépôt. Garde ses délais en jours. Mise à jour à la main : `build.py`, puis `pwa.js <dossier du site>`, tests `tn.js`, `tm.js`, `tp.js`, puis `data.json` à la racine.
+- **BABA Infection** : supprimée le 26 décembre 2026 à la demande de l'utilisatrice (artefact et application) ; ses situations, colorations et vecteurs sont dans Sensei. À la racine, `index.html` ne fait que renvoyer vers Sensei et `sw.js` nettoie les appareils : les garder. `build.py`, `sr.js`, `notes.js`, `tn.js`, `tm.js`, `tp.js` ne servent plus. Le dossier local `BABA-Infection` contient encore le mot de passe de Sensei : ne pas le supprimer.
 
 ## Conversations de création de cartes
 

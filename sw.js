@@ -1,8 +1,3 @@
-const C='baba-v1',F=['./','data.json','manifest.webmanifest','icon-180.png','icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-const net=fetch(r,{cache:'no-cache'}).then(async x=>{if(x.ok){const k=x.clone();await(await caches.open(C)).put(r,k)}return x});
-e.waitUntil(net.catch(()=>{}));
-e.respondWith((async()=>{const old=await(await caches.open(C)).match(r,{ignoreSearch:true});if(!old)return net;
-return Promise.race([net.then(x=>x.ok?x:old).catch(()=>old),new Promise(k=>setTimeout(()=>k(old),3000))])})())});
+/* BABA est retirée : ce fichier remplace l'ancien sur les appareils, vide son cache et se retire (Sensei a le sien) */
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.delete('baba-v1').then(()=>self.registration.unregister())));
