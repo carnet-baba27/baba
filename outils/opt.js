@@ -35,9 +35,21 @@ await E(()=>localStorage.setItem('flashcards_manette_v1',JSON.stringify({ok:{tok
 const er=async()=>+((await p.innerText('#review')).match(/\d+/)||[0])[0],e0=await er();await E(z=>{const n=JSON.parse(localStorage.flashcards_notes_v1);n[z]={g:'mid'};localStorage.setItem('flashcards_notes_v1',JSON.stringify(n))},z);await p.reload();A.equal(await er(),e0+1);
 await E(()=>localStorage.setItem('flashcards_manette_v1',JSON.stringify({ok:{tok:'k:KeyY',label:'Y'},mid:{tok:'k:KeyX',label:'X'}})));await p.reload();await u.reviser();await k('ArrowDown');await k('x');A.equal(await E(z=>JSON.parse(localStorage.flashcards_notes_v1)[z].g,z),'ko');await k('ArrowUp');}
 await ferme();
+// tout dévoiler, marque-page (à la manette et au toucher), liste sur la page de choix
+await E(()=>localStorage.setItem('flashcards_manette_v1',JSON.stringify({all:{tok:'k:KeyD',label:'D'},book:{tok:'k:KeyM',label:'M'}})));await p.reload();
+{const q=await E(()=>localStorage.getItem('flashcards_points_v1'));await E(()=>localStorage.setItem('flashcards_points_v1','1'));await p.reload();const n=await E(()=>deck.findIndex(c=>!c.img&&c.a.filter(x=>x[0]===0).length>2));A(n>=0);
+await u.reviser();while(await pos()!==n)await k('ArrowRight');const z=await id0(),later=()=>p.locator('#fsin .later').count(),M=()=>E(()=>Object.keys(JSON.parse(localStorage.flashcards_marque_v1||'{}'))),on=()=>p.getAttribute('#marquefs','aria-pressed');
+await k('d');A(await E(()=>back));A.equal(await later(),0,'tout dévoilé depuis le recto');await k('ArrowUp');await k('ArrowDown');A(await later()>0);await k('d');A.equal(await later(),0);A.equal(await p.locator('.encore').count(),0);await k('d');A(await E(()=>back));A.equal(await id0(),z);
+const nz=await E(()=>localStorage.flashcards_notes_v1);A.equal(await on(),'false');await k('m');A.equal(await on(),'true');A.deepEqual(await M(),[z]);A(await E(()=>back));A.equal(await id0(),z);A.equal(await E(()=>localStorage.flashcards_notes_v1),nz,'la note ne change pas');
+await k('ArrowRight');const z2=await id0();A.equal(await on(),'false');await p.click('#marquefs');A.equal(await on(),'true');A(!await E(()=>back));A.equal(await E(()=>document.activeElement.id),'mntFocus','la manette répond encore');await k('m');A.equal(await on(),'false');await k('m');if(process.env.SHOT3)await p.screenshot({path:process.env.SHOT3+dv.slice(0,4)+'-fs.png'});await ferme();
+await p.reload();await u.rien();A(await p.isVisible('#marques'),'liste visible sans rien de coché');A.match(await p.innerText('#marques summary'),/\(2\)/);await p.click('#marques summary');if(process.env.SHOT3)await p.screenshot({path:process.env.SHOT3+dv.slice(0,4)+'-liste.png',fullPage:true});
+A((await E(()=>document.documentElement.scrollWidth-innerWidth))<=0);A((await p.$$eval('#marques button,#marques summary',a=>Math.min(...a.map(e=>e.getBoundingClientRect().height))))>=43.9);
+const pl=await E(()=>localStorage.flashcards_place_v1);await p.click('#marques [data-relire]');A.deepEqual((await E(()=>deck.map(c=>c.id))).sort(),[z,z2].sort());await k('ArrowRight');A.equal(await pos(),1);await ferme();A.equal(await E(()=>localStorage.flashcards_place_v1),pl,'la place gardée ne bouge pas');A.equal(await E(()=>deck.length),0);
+await p.click('#marques [data-rq]');A.equal((await M()).length,1);await p.click('#marques [data-rq]');A(await p.isHidden('#marques'),'liste vide : cachée');
+await E(q=>q===null?localStorage.removeItem('flashcards_points_v1'):localStorage.setItem('flashcards_points_v1',q),q);await matiere()}
 await E(()=>localStorage.removeItem('flashcards_manette_v1'));await p.reload();
 // pas de pause sur les fiches, et une ancienne pause y est annulée
-const pz=await E(()=>deck[0].id);await E(z=>localStorage.setItem('flashcards_pause_v1',JSON.stringify({[z]:1})),pz);await p.reload();A.equal(await E(()=>deck[0].id),pz);await u.reviser();A(!await p.isVisible('#pausefs'));A.equal(await p.locator('.flag:visible').count(),1);await ferme();
+const pz=await E(()=>deck[0].id);await E(z=>localStorage.setItem('flashcards_pause_v1',JSON.stringify({[z]:1})),pz);await p.reload();A.equal(await E(()=>deck[0].id),pz);await u.reviser();A(!await p.isVisible('#pausefs'));A.equal(await p.locator('.flag:visible').count(),2,'signaler et marque-page');await ferme();
 // signaler
 await carte(2);const id=await id0();A(!await p.isVisible('#fsmot'));await p.click('#flagfs');A.equal(await flag(),'⚑ Signalée');
 // motifs : au doigt (plusieurs possibles), visibles en plein écran, gardés à la réouverture
