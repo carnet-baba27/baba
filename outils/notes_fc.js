@@ -95,8 +95,14 @@
     lm.innerHTML = `<summary>Marque-pages (${L.length})</summary><div class="mnt-row"><button class="bt" data-relire>Relire ces cartes</button></div>` + L.map(c => `<div class="sg"><b>${esc(c.it.nm || c.it.e ? c.it.name : 'Item ' + c.it.n)} · ${esc(c.img ? c.src : c.q)}</b><span class="mqs">${esc(c.img ? c.sec : [c.sec, c.src].filter(Boolean).join(' · '))}</span><button class="reg-mark" data-rq="${esc(c.id)}">Retirer</button></div>`).join('');
   }
   const garderM = () => { try{ localStorage.setItem(MQ, JSON.stringify(mq)); }catch(e){} listeM(); };
+  /* fonds en plein écran. Rouge : carte marquée, à partir du passage suivant (pas pendant qu'on la marque), jusqu'au retrait du marque-page.
+     Jaune : situation tirée des annales, des partiels ou des pièges de fin de fiche, donc hors du cours. Le rouge passe devant. */
+  const horsCours = c => /^(Pièges (classiques )?des annales|Spécial partiels)/.test(c.sec) || /^Annales EDN/.test(c.src);
+  let vue = null, rouge = false;
+  const fond = () => { const c = deck[i], id = c && isFs() ? c.id : null; if(id !== vue){ vue = id; rouge = !!(id && mq[id]); } if(id && !mq[id]) rouge = false;
+    $('fs').classList.toggle('marq', rouge); $('fs').classList.toggle('situ', !!id && !rouge && horsCours(c)); };
   /* ne change ni la note, ni la carte affichée, ni la taille de l'image */
-  function marquer(){ const c = deck[i]; if(!c || !active()) return; if(mq[c.id]) delete mq[c.id]; else mq[c.id] = 1; garderM(); etatM(); }
+  function marquer(){ const c = deck[i]; if(!c || !active()) return; if(mq[c.id]) delete mq[c.id]; else mq[c.id] = 1; garderM(); etatM(); fond(); }
   mb.addEventListener('click', () => { marquer(); const k = $('mntFocus'); if(k) k.focus({ preventScroll: true }); });
   lm.addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
@@ -161,7 +167,7 @@
     if($('one')){ const b = document.createElement('button'); b.className = 'flag'; etat(b); b.addEventListener('click', () => signaler()); const q = document.createElement('button'); q.className = 'flag'; etatP(q); q.addEventListener('click', () => mettrePause()); const r = document.createElement('div'); r.className = 'row'; r.append(b, q); const m = document.createElement('div'); m.className = 'mot'; puces(m); m.addEventListener('click', surPuce); $('stage').append(r, m); } };
   drawfs = function(){
     const y = back && vus > 1 && vus < Infinity ? $('fsbody').scrollTop : 0;
-    drawfs0(); bar($('fsmk')); cacher($('fsin')); etat(fb); etatP(pb); etatM(); if(!fm.parentNode) fb.closest('.fshead').after(fm); puces(fm);
+    drawfs0(); bar($('fsmk')); cacher($('fsin')); etat(fb); etatP(pb); etatM(); fond(); if(!fm.parentNode) fb.closest('.fshead').after(fm); puces(fm);
     if(pp && y !== null && back && vus > 1 && vus < Infinity){ $('fsbody').scrollTop = y; const li = $('fsin').querySelectorAll('.a>ul>li')[vus - 1]; if(li) li.scrollIntoView({ block: 'nearest' }); }
     if(!review) return;
     $('fsn').textContent = deck.length ? deck.length + (deck.length > 1 ? ' restantes' : ' restante') : '';
@@ -172,7 +178,7 @@
   setMark = grade;
   /* pause de tout un sujet (bouton de l'artefact) : gardée sur l'appareil, les notes sont conservées */
   save = (id, v) => { if(BY[id] && BY[id].it.nm) pause(id, v === 'pause'); };
-  const end = () => { review = false; hist = []; state(); draw(); };
+  const end = () => { vue = null; review = false; hist = []; state(); draw(); };
   closefs = function(){ close0(); end(); };
   $('fsx').addEventListener('click', end);
 
@@ -212,7 +218,7 @@
     }
   };
   const st = document.createElement('style');
-  st.textContent = '#mk,#fsmk{flex-wrap:nowrap;max-width:640px;margin-left:auto;margin-right:auto}.nt{flex:1;font-weight:700;border:0;border-radius:12px;padding:10px 6px;min-height:44px}#app .outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.later{visibility:hidden}.encore{margin:6px 0 0;color:var(--th);font-weight:600;font-size:16px}.flag{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;padding:6px 10px;white-space:nowrap}.flag[aria-pressed=true]{color:#a3401f;font-weight:600}.mot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}.mot[hidden]{display:none}#fsmot{justify-content:flex-end;padding:0 16px}.mot button{min-height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--dim);font:inherit;font-size:14px;padding:6px 12px}.mot button[aria-pressed=true]{background:#fbe9e2;border-color:#e2b3a2;color:#a3401f;font-weight:600}.sgm{flex:1 1 100%;color:#a3401f;font-size:14px}.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.sg b{flex:1 1 100%;font-weight:600}.sg input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:16px}@media(max-width:640px){#fs .fshead{flex-wrap:wrap;gap:0 4px}#fs .fshead .n{margin-right:auto}#fs .fshead .tag{flex:1 1 100%;order:1}}#review:disabled{opacity:.5;cursor:default}#marquefs{padding:6px 10px;display:inline-flex;align-items:center}#marquefs[hidden]{display:none}#marquefs path{fill:none}#marquefs[aria-pressed=true] path{fill:currentColor}#app #marques{margin-top:18px}#app #marques[hidden],#qres:not([hidden])~#marques{display:none}.mqs{flex:1 1 200px;min-width:0;color:var(--dim);font-size:14px}.nt-ko{background:#fbdcdc;color:#8c2424}.nt-ok{background:#d8f1df;color:#1f5a2c}#app .mnt{margin-top:32px;--ink-dim:var(--dim);--shadow:none}.mnt .reg-mark{min-height:44px;border-radius:22px;border:1px solid var(--pillline);background:var(--pill);color:var(--pillink);font-weight:600;font-size:15px}';
+  st.textContent = '#mk,#fsmk{flex-wrap:nowrap;max-width:640px;margin-left:auto;margin-right:auto}.nt{flex:1;font-weight:700;border:0;border-radius:12px;padding:10px 6px;min-height:44px}#app .outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.later{visibility:hidden}.encore{margin:6px 0 0;color:var(--th);font-weight:600;font-size:16px}.flag{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;padding:6px 10px;white-space:nowrap}.flag[aria-pressed=true]{color:#a3401f;font-weight:600}.mot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}.mot[hidden]{display:none}#fsmot{justify-content:flex-end;padding:0 16px}.mot button{min-height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--dim);font:inherit;font-size:14px;padding:6px 12px}.mot button[aria-pressed=true]{background:#fbe9e2;border-color:#e2b3a2;color:#a3401f;font-weight:600}.sgm{flex:1 1 100%;color:#a3401f;font-size:14px}.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.sg b{flex:1 1 100%;font-weight:600}.sg input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:16px}@media(max-width:640px){#fs .fshead{flex-wrap:wrap;gap:0 4px}#fs .fshead .n{margin-right:auto}#fs .fshead .tag{flex:1 1 100%;order:1}}#review:disabled{opacity:.5;cursor:default}#marquefs{padding:6px 10px;display:inline-flex;align-items:center}#marquefs[hidden]{display:none}#marquefs path{fill:none}#marquefs[aria-pressed=true] path{fill:currentColor}#fs.marq{background:#ff7d74;--th:#5c0707!important;--dim:#4d1613}#fs.situ{background:#ffe45c;--th:#5f4300!important;--dim:#544816}#fs.marq :is(.flag,.st),#fs.situ :is(.flag,.st){color:var(--dim)}#app #marques{margin-top:18px}#app #marques[hidden],#qres:not([hidden])~#marques{display:none}.mqs{flex:1 1 200px;min-width:0;color:var(--dim);font-size:14px}.nt-ko{background:#fbdcdc;color:#8c2424}.nt-ok{background:#d8f1df;color:#1f5a2c}#app .mnt{margin-top:32px;--ink-dim:var(--dim);--shadow:none}.mnt .reg-mark{min-height:44px;border-radius:22px;border:1px solid var(--pillline);background:var(--pill);color:var(--pillink);font-weight:600;font-size:15px}';
   document.head.append(st);
   /* iconographie : dans l'application, chaque image est un fichier chiffré img/<empreinte>.bin (iv de 12 octets, puis AES-256-GCM,
      le nom en donnée associée), ouvert avec la clé de la page ; gardé dans le cache du service worker pour le hors-connexion */
