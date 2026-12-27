@@ -25,11 +25,16 @@ await carte(1);await k('ArrowDown');A(await E(()=>back));A.equal(await vis(),1);
 A(!await p.isVisible('#shuffle'));await matiere();await E(()=>localStorage.removeItem('flashcards_notes_v1'));await p.reload();A(!await p.isVisible('#review'),'pas d’erreur, pas de bouton');
 if(tab){await u.reviser();await k('ArrowDown');A.equal(await nt(),0,'tablette : pas de boutons d’office');await ferme();await u.dansReglages('#btn')}
 const o=await E(()=>deck.slice(0,3).map(c=>c.id));A.equal(o.length,3);await u.reviser();A.equal(await pos(),0);
-for(const g of ['mid','ko','mid']){await k('ArrowDown');A.equal(await nt(),3);await p.click('#fsmk .nt-'+g)}A.equal(await pos(),3);await ferme();
+for(const g of ['ko','ko','ko']){await k('ArrowDown');A.equal(await nt(),2);await p.click('#fsmk .nt-'+g)}A.equal(await pos(),3);await ferme();
 A.match(await p.innerText('#review'),/\(3\)/);await p.click('#review');A(await p.isVisible('#fs'));A.deepEqual(await E(()=>deck.map(c=>c.id)),o);await ferme();A.match(await p.innerText('#openfs'),/carte 4$/,'revoir ses erreurs ne déplace pas la place gardée');
 // masqués si la manette note
 if(tab)await p.click('#chips [data-chip=btn]');
-await E(()=>localStorage.setItem('flashcards_manette_v1',JSON.stringify({ok:{tok:'k:KeyY',label:'Y'},mid:{tok:'k:KeyX',label:'X'},ko:{tok:'k:KeyA',label:'A'}})));await p.reload();await u.reviser();const y=await id0();await k('ArrowDown');A(await E(()=>back));A.equal(await p.locator('.nt').count(),0);if(process.env.SHOT2)await p.screenshot({path:process.env.SHOT2});await k('y');A.equal(await E(y=>JSON.parse(localStorage.flashcards_notes_v1)[y].g,y),'ok');await ferme();
+await E(()=>localStorage.setItem('flashcards_manette_v1',JSON.stringify({ok:{tok:'k:KeyY',label:'Y'},mid:{tok:'k:KeyX',label:'X'},ko:{tok:'k:KeyA',label:'A'}})));await p.reload();await u.reviser();const y=await id0();await k('ArrowDown');A(await E(()=>back));A.equal(await p.locator('.nt').count(),0);if(process.env.SHOT2)await p.screenshot({path:process.env.SHOT2});await k('y');A.equal(await E(y=>JSON.parse(localStorage.flashcards_notes_v1)[y].g,y),'ok');
+// l'ancien bouton « À revoir » est libéré, une ancienne note « à revoir » reste une erreur ; sans autre bouton, il devient « À revoir »
+{const z=await id0();await k('ArrowDown');await k('x');A.equal(await id0(),z,'ancien bouton libre');A(await E(()=>back));await ferme();
+const er=async()=>+((await p.innerText('#review')).match(/\d+/)||[0])[0],e0=await er();await E(z=>{const n=JSON.parse(localStorage.flashcards_notes_v1);n[z]={g:'mid'};localStorage.setItem('flashcards_notes_v1',JSON.stringify(n))},z);await p.reload();A.equal(await er(),e0+1);
+await E(()=>localStorage.setItem('flashcards_manette_v1',JSON.stringify({ok:{tok:'k:KeyY',label:'Y'},mid:{tok:'k:KeyX',label:'X'}})));await p.reload();await u.reviser();await k('ArrowDown');await k('x');A.equal(await E(z=>JSON.parse(localStorage.flashcards_notes_v1)[z].g,z),'ko');await k('ArrowUp');}
+await ferme();
 await E(()=>localStorage.removeItem('flashcards_manette_v1'));await p.reload();
 // pas de pause sur les fiches, et une ancienne pause y est annulée
 const pz=await E(()=>deck[0].id);await E(z=>localStorage.setItem('flashcards_pause_v1',JSON.stringify({[z]:1})),pz);await p.reload();A.equal(await E(()=>deck[0].id),pz);await u.reviser();A(!await p.isVisible('#pausefs'));A.equal(await p.locator('.flag:visible').count(),1);await ferme();

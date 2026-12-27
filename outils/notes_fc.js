@@ -1,7 +1,7 @@
-/* Flashcards EDN : notes juste / à revoir / faux, reprise des erreurs (sans dates), manette */
+/* Flashcards EDN : notes juste / à revoir (« ko » ; l'ancien « faux » et l'ancien « à revoir » réunis, 27/12/2026 ; d'anciennes notes « mid » restent à revoir), reprise des erreurs (sans dates), manette */
 (() => {
   const LS = 'flashcards_notes_v1';
-  const G = [['ko', 'Faux'], ['mid', 'À revoir'], ['ok', 'Juste']];
+  const G = [['ko', 'À revoir'], ['ok', 'Juste']];
   let notes = {}, hist = [], review = false;
   try{ notes = JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){}
   const store = () => { try{ localStorage.setItem(LS, JSON.stringify(notes)); }catch(e){} };
@@ -123,7 +123,7 @@
   });
 
   /* manette réglée pour noter : pas besoin des boutons à l'écran */
-  const auto = () => { try{ const m = JSON.parse(localStorage.getItem('flashcards_manette_v1')) || {}; return !!(m.ok && m.mid && m.ko); }catch(e){ return false; } };
+  const auto = () => { try{ const m = JSON.parse(localStorage.getItem('flashcards_manette_v1')) || {}; return !!(m.ok && (m.ko || m.mid)); }catch(e){ return false; } };
   const bar = el => { if(!el) return; const c = deck[i];
     el.innerHTML = c && back && boutons() && (btn || !auto()) ? G.map(([g, l]) => `<button class="nt nt-${g}" data-m="${g}">${l}</button>`).join('') : ''; };
   const bpp = document.createElement('button');
@@ -154,11 +154,22 @@
 
   window.mntAdapter = {
     ls: 'flashcards_manette_v1', isFs,
-    extra: [['flag', 'Signaler la carte'], ['pause', 'Mettre en pause (Mes notions)']],
+    noms: { ko: 'À revoir' }, sans: ['mid'],
+    extra: [['zoom', 'Agrandir l’image'], ['flag', 'Signaler la carte'], ['pause', 'Mettre en pause (Mes notions)']],
     place(box){ $('regend').append(boite, box); },
     run(a){
       if(a === 'exit'){ if(!isFs()) return false; closefs(); return true; }
       if(!active() || (!deck.length && !hist.length)) return isFs();
+      const ph = $('fsin').querySelector('.ph:not(.load):not(.err)'), b0 = $('fsbody');
+      if(a === 'zoom'){ if(ph){ icoZ(ph); if(ph.classList.contains('z')) b0.scrollTop += ph.getBoundingClientRect().top - b0.getBoundingClientRect().top; else b0.scrollTop = 0; } return true; }
+      /* image agrandie : les quatre directions déplacent l'image, sans changer de carte */
+      if(ph && ph.classList.contains('z')){
+        const w = ph.clientWidth * .4, h = b0.clientHeight * .4;
+        if(a === 'next'){ ph.scrollLeft += w; return true; }
+        if(a === 'prev'){ ph.scrollLeft -= w; return true; }
+        if(a === 'show'){ b0.scrollTop += h; return true; }
+        if(a === 'hide'){ b0.scrollTop -= h; return true; }
+      }
       if(a === 'next') go(1);
       else if(a === 'prev') go(-1);
       else if(a === 'show'){
@@ -174,7 +185,7 @@
     }
   };
   const st = document.createElement('style');
-  st.textContent = '#mk,#fsmk{flex-wrap:nowrap;max-width:640px;margin-left:auto;margin-right:auto}.nt{flex:1;font-weight:700;border:0;border-radius:12px;padding:10px 6px;min-height:44px}#app .outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.later{visibility:hidden}.encore{margin:6px 0 0;color:var(--th);font-weight:600;font-size:16px}.flag{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;padding:6px 10px;white-space:nowrap}.flag[aria-pressed=true]{color:#a3401f;font-weight:600}.mot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}.mot[hidden]{display:none}#fsmot{justify-content:flex-end;padding:0 16px}.mot button{min-height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--dim);font:inherit;font-size:14px;padding:6px 12px}.mot button[aria-pressed=true]{background:#fbe9e2;border-color:#e2b3a2;color:#a3401f;font-weight:600}.sgm{flex:1 1 100%;color:#a3401f;font-size:14px}.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.sg b{flex:1 1 100%;font-weight:600}.sg input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:16px}@media(max-width:640px){#fs .fshead{flex-wrap:wrap;gap:0 4px}#fs .fshead .n{margin-right:auto}#fs .fshead .tag{flex:1 1 100%;order:1}}#review:disabled{opacity:.5;cursor:default}.nt-ko{background:#fbdcdc;color:#8c2424}.nt-mid{background:#fdeccb;color:#7a4b06}.nt-ok{background:#d8f1df;color:#1f5a2c}#app .mnt{margin-top:32px;--ink-dim:var(--dim);--shadow:none}.mnt .reg-mark{min-height:44px;border-radius:22px;border:1px solid var(--pillline);background:var(--pill);color:var(--pillink);font-weight:600;font-size:15px}';
+  st.textContent = '#mk,#fsmk{flex-wrap:nowrap;max-width:640px;margin-left:auto;margin-right:auto}.nt{flex:1;font-weight:700;border:0;border-radius:12px;padding:10px 6px;min-height:44px}#app .outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.later{visibility:hidden}.encore{margin:6px 0 0;color:var(--th);font-weight:600;font-size:16px}.flag{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;padding:6px 10px;white-space:nowrap}.flag[aria-pressed=true]{color:#a3401f;font-weight:600}.mot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}.mot[hidden]{display:none}#fsmot{justify-content:flex-end;padding:0 16px}.mot button{min-height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--dim);font:inherit;font-size:14px;padding:6px 12px}.mot button[aria-pressed=true]{background:#fbe9e2;border-color:#e2b3a2;color:#a3401f;font-weight:600}.sgm{flex:1 1 100%;color:#a3401f;font-size:14px}.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.sg b{flex:1 1 100%;font-weight:600}.sg input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:16px}@media(max-width:640px){#fs .fshead{flex-wrap:wrap;gap:0 4px}#fs .fshead .n{margin-right:auto}#fs .fshead .tag{flex:1 1 100%;order:1}}#review:disabled{opacity:.5;cursor:default}.nt-ko{background:#fbdcdc;color:#8c2424}.nt-ok{background:#d8f1df;color:#1f5a2c}#app .mnt{margin-top:32px;--ink-dim:var(--dim);--shadow:none}.mnt .reg-mark{min-height:44px;border-radius:22px;border:1px solid var(--pillline);background:var(--pill);color:var(--pillink);font-weight:600;font-size:15px}';
   document.head.append(st);
   /* iconographie : dans l'application, chaque image est un fichier chiffré img/<empreinte>.bin (iv de 12 octets, puis AES-256-GCM,
      le nom en donnée associée), ouvert avec la clé de la page ; gardé dans le cache du service worker pour le hors-connexion */

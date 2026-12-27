@@ -107,7 +107,7 @@ const ecran=async([nom,dv])=>{const complet=nom==='ipad-portrait',tel=/^iphone/.
   const c=await b.newContext({...devices[dv]}),p=await c.newPage();p.setDefaultTimeout(8000);suivre(p);const o=outils(p),{Ev,len,u}=o,k=x=>p.keyboard.press(x);
   let ns=0;const shot=async t=>{if(SHOTS){fs.mkdirSync(SHOTS,{recursive:true});await p.waitForTimeout(120);await p.screenshot({path:`${SHOTS}/${nom}-${String(++ns).padStart(2,'0')}-${t}.png`})}};
   /* iPad : manette réglée ; iPhone : au toucher, sans manette, donc avec les boutons à l'écran */
-  await p.addInitScript(tel=>{window.__pads=[];navigator.getGamepads=()=>window.__pads;try{if(!tel&&!localStorage.getItem('flashcards_manette_v1'))localStorage.setItem('flashcards_manette_v1',JSON.stringify({ok:{tok:'k:KeyY',label:'Y'},mid:{tok:'k:KeyX',label:'X'},ko:{tok:'k:KeyA',label:'A'}}))}catch(e){}},tel);
+  await p.addInitScript(tel=>{window.__pads=[];navigator.getGamepads=()=>window.__pads;try{if(!tel&&!localStorage.getItem('flashcards_manette_v1'))localStorage.setItem('flashcards_manette_v1',JSON.stringify({ok:{tok:'k:KeyY',label:'Y'},ko:{tok:'k:KeyA',label:'A'},zoom:{tok:'k:KeyX',label:'X'}}))}catch(e){}},tel);
   const ouvert=()=>p.waitForFunction(()=>!!document.getElementById('review')&&typeof deck!=='undefined');
   await p.goto(ADR);await p.fill('#p',pw);await p.click('#b');await ouvert();
   // pré-chargement en arrière-plan : toutes les images dans le cache, sans attendre de les afficher
@@ -124,17 +124,22 @@ const ecran=async([nom,dv])=>{const complet=nom==='ipad-portrait',tel=/^iphone/.
   const id0=await Ev(()=>deck[i].id);
   await Ev(async()=>{const mk=on=>[{index:0,connected:true,axes:[0,0],buttons:Array.from({length:17},(_,j)=>({pressed:on&&j===0,value:+(on&&j===0)}))}],w=()=>new Promise(r=>setTimeout(r,70));__pads=mk(false);dispatchEvent(new Event('gamepadconnected'));await w();__pads=mk(true);await w();await w();__pads=mk(false);await w()});
   A(await Ev(()=>back),'la manette retourne la carte-image');await o.img();A(await Ev(()=>!!document.querySelector('#fsin .a')));A.equal(await o.large(),0);await shot('plein-ecran-verso-image-texte');
-  A.equal(await p.locator('#fsmk button:visible').count(),tel?3:0,'boutons de note : seulement sur iPhone');
+  A.equal(await p.locator('#fsmk button:visible').count(),tel?2:0,'boutons de note : seulement sur iPhone');
   if(tel){await p.tap('#fsmk [data-m=ok]');A.deepEqual(await Ev(z=>JSON.parse(localStorage.flashcards_notes_v1)[z],id0),{g:'ok'},'notée au toucher');A(await Ev(z=>!back&&(deck.length<2||deck[i].id!==z),id0),'carte suivante après la note')}
   if(complet){await k('y');A.deepEqual(await Ev(z=>JSON.parse(localStorage.flashcards_notes_v1)[z],id0),{g:'ok'});A(await Ev(z=>!back&&(deck.length<2||deck[i].id!==z),id0),'carte suivante après la note');
     const id1=await Ev(()=>deck[i].id);await k('a');A.deepEqual(await Ev(z=>JSON.parse(localStorage.flashcards_notes_v1)[z],id1),id1===id0?{g:'ok'}:undefined,'pas de note au recto');await k('ArrowDown');await k('a');await k('ArrowUp');A.equal(await Ev(()=>deck[i].id),id1,'annuler revient à la carte');await k('a');A.deepEqual(await Ev(z=>JSON.parse(localStorage.flashcards_notes_v1)[z],id1),{g:'ko'});await k('Escape');
     // revoir mes erreurs
-    A.match(await p.innerText('#review'),/\(1\)/);await p.click('#review');A.equal(await Ev(()=>deck[i].id),id1);await o.img();await k('ArrowDown');await k('x');await k('Escape');A.match(await p.innerText('#review'),/\(1\)/);
+    A.match(await p.innerText('#review'),/\(1\)/);await p.click('#review');A.equal(await Ev(()=>deck[i].id),id1);await o.img();await k('ArrowDown');await k('a');await k('Escape');A.match(await p.innerText('#review'),/\(1\)/);
     // agrandir : toucher l'image ; ailleurs = retourner, comme avant
     await o.fs();await o.img();const w0=await Ev(()=>document.querySelector('#fsin .ph img').getBoundingClientRect().width);
     await p.click('#fsin .ph img');A(await Ev(()=>!back&&document.querySelector('#fsin .ph').classList.contains('z')),'toucher l’image agrandit sans retourner');
     A(await Ev(w=>document.querySelector('#fsin .ph img').getBoundingClientRect().width>w*1.5,w0));A.equal(await o.large(),0);await shot('plein-ecran-image-agrandie');
     await p.click('#fsin .ph');A(!await Ev(()=>document.querySelector('#fsin .ph').classList.contains('z')));await p.click('#fsin .q');A(await Ev(()=>back),'toucher ailleurs retourne');
+    // agrandir à la manette : le bouton agrandit et réduit, les directions déplacent l'image sans changer de carte ni la retourner
+    await k('ArrowUp');A(!await Ev(()=>back));{const S=()=>Ev(()=>{const e=document.querySelector('#fsin .ph'),b=document.getElementById('fsbody');return{z:e.classList.contains('z'),x:e.scrollLeft,y:b.scrollTop,my:b.scrollHeight-b.clientHeight,mx:e.scrollWidth-e.clientWidth,i,back}}),a=await S();
+    await k('x');const g=await S();A(g.z&&!g.back&&g.mx>0,'agrandie');A.equal(await o.large(),0);await k('ArrowRight');const d=await S();A(d.x>g.x&&d.i===a.i,'droite');await k('ArrowLeft');A((await S()).x<d.x,'gauche');
+    await k('ArrowDown');const v=await S();A(!v.back&&v.i===a.i);if(g.my>g.y+5)A(v.y>g.y,'bas');await k('ArrowUp');if(v.y>5)A((await S()).y<v.y,'haut');A(!(await S()).back);
+    await k('x');const r=await S();A(!r.z&&r.i===a.i);await k('ArrowDown');A(await Ev(()=>back),'image réduite : la manette retourne la carte');await k('x');A((await S()).z,'au verso aussi');await k('y');A(!await Ev(()=>back||!!document.querySelector('#fsin .ph.z')),'noter image agrandie : carte suivante, taille normale');await k('ArrowUp');A(await Ev(()=>back))}
     // signaler
     await p.click('#flagfs');A.match(await p.innerText('#flagfs'),/Signalée/);A(await Ev(()=>back));
     A(await Ev(()=>document.querySelector('#signalees .sg b').textContent.includes(deck[i].src)),'carte signalée : désignée par sa figure');await p.click('#flagfs');A.match(await p.innerText('#flagfs'),/Signaler/)}

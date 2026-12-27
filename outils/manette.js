@@ -5,11 +5,13 @@
   const ACTIONS = [
     ['show', 'Voir le verso'], ['hide', 'Annuler / revenir au recto'],
     ['next', 'Carte suivante'], ['prev', 'Carte précédente'], ['ok', 'Juste'], ['mid', 'À revoir'], ['ko', 'Faux'], ...(AD && AD.extra || []), ['exit', 'Quitter le plein écran']
-  ];
+  ].filter(([k]) => !(AD && AD.sans || []).includes(k)).map(([k, l]) => [k, AD && AD.noms && AD.noms[k] || l]);
   const DEF_KEY = { ArrowRight:'next', ArrowLeft:'prev', ArrowDown:'show', ArrowUp:'hide', Escape:'exit', Digit1:'ko', Digit2:'mid', Digit3:'ok' };
   const DEF_PAD = { b15:'next', b14:'prev', b0:'show', b1:'hide', b9:'exit' };
   let map = {}, learning = null;
   try{ map = JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){}
+  /* action retirée : son bouton redevient libre (ou sert à « À revoir » s'il n'y en avait pas d'autre) */
+  for(const k of AD && AD.sans || []){ if(k === 'mid' && map.mid && !map.ko) map.ko = map.mid; delete map[k]; for(const c in DEF_KEY) if(DEF_KEY[c] === k) delete DEF_KEY[c]; }
   const save = () => { try{ localStorage.setItem(LS, JSON.stringify(map)); }catch(e){} };
   const $ = id => document.getElementById(id);
   const isFs = () => AD ? AD.isFs() : fsS.classList.contains('open');
