@@ -51,6 +51,8 @@
 ## Style : peu de mots
 13 a. Style télégraphique : quelques mots par ligne, jamais de phrase, pas de parenthèse explicative.
 13 b. Abréviations courantes : AEG, N (normal, pour une valeur biologique), TT (traitement), CTC, HC, IS, ↑ ↓ →, ++ pour marquer l'importance (« clinique ++ », jamais « surtout clinique »).
+13 b bis. **Maladies en toutes lettres** : pas de sigle de maladie peu évident (écrire « hémoglobinurie paroxystique nocturne », pas « HPN » ; « thrombocytémie essentielle », pas « TE » ; « lymphome de Hodgkin », pas « LH »). Si le nom revient sur la carte : entier à la première mention, forme courte ensuite. Restent abrégés les sigles évidents (FDR, TT, ATCD, VIH, HTA, AVC, CIVD) et, en hématologie, LLC, LMC, LAM, LAL, SMD, PTI, MNI, SHU.
+13 b ter. **Pas de répétition dans une même carte** : un élément n'y est écrit qu'une fois ; sa précision se met à côté de lui, ou les éléments qui la partagent sont regroupés sur une ligne (« **Maladie professionnelle** : benzène, radiations ionisantes, toxiques industriels »), jamais une ligne finale qui les reprend.
 13 c. Regrouper par appareil (cardiovasculaire, neurologique, digestif…) en mettant les éléments du même groupe sur une ligne, **sans écrire le nom du groupe**.
 13 d. « Toutes voies », « TT cause », « TT symptomatique » suffisent : ne pas détailler ce que la personne sait déjà à ce stade de l'item.
 13 e. Pièges : si la bonne réponse est déjà écrite sur une carte (« régime normosodé »), ne pas ajouter l'erreur (« hyposodé = faute »). Un piège n'a sa ligne ou sa carte que s'il apporte quelque chose qui n'est écrit nulle part.
