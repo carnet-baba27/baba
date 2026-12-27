@@ -74,7 +74,7 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - Vert = hors sujet, jamais de carte. Rien qui ne soit dans la fiche.
 - Ordre de la fiche, pas de mélange.
 - Jamais de carte « quelles affirmations sont fausses ? » ni de ligne « X = faux » : écrire le vrai en positif. Les pièges utiles prennent la forme d'une situation clinique → conduite (appréciées, non comptées dans le total).
-- Abréviations : AEG, N, TT, DA, PdC, ++, ↑ ↓ →. Aussi FDR, ATCD. Les maladies s'écrivent en entier (pas HPN, TE…), sauf sigles connus (SMP, LH, MAT, PTT, LLC… : liste dans la règle), et rien n'est écrit deux fois dans une même carte : règle 13 b bis et 13 b ter. Appliqué à toute l'hématologie le 27/12/2026 ; pas encore aux autres matières.
+- Abréviations : AEG, N, TT, DA, PdC, ++, ↑ ↓ →. Aussi FDR, ATCD. Les maladies s'écrivent en entier (pas HPN, TE…), sauf sigles connus (SMP, LH, MAT, PTT, LLC… : liste dans la règle), et rien n'est écrit deux fois dans une même carte : règle 13 b bis et 13 b ter. Réponses rangées en pastilles et sous-pastilles : 13 b quater. Appliqué à toute l'hématologie le 27/12/2026 ; pas encore aux autres matières.
 - Regrouper par appareil sur une ligne, sans écrire le nom du groupe.
 - Soins palliatifs : l'Essentiel porte les notions communes ; en cas de contradiction, l'Essentiel l'emporte ; les items ne gardent que leurs particularités. Révision : « Essentiel, puis tous les items ».
 - Pour ajuster : l'utilisatrice signale les cartes dans l'application (« En trop », « Trop chargée », « Incomplète ») ou les commente en conversation ; on corrige carte par carte.
