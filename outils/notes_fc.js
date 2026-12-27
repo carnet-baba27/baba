@@ -96,11 +96,10 @@
   }
   const garderM = () => { try{ localStorage.setItem(MQ, JSON.stringify(mq)); }catch(e){} listeM(); };
   /* fonds en plein écran. Rouge : carte marquée, à partir du passage suivant (pas pendant qu'on la marque), jusqu'au retrait du marque-page.
-     Bleu lilas : situation tirée des annales, des partiels ou des pièges de fin de fiche, donc hors du cours. Le rouge passe devant. */
-  const horsCours = c => /^(Pièges (classiques )?des annales|Spécial partiels)/.test(c.sec) || /^Annales EDN/.test(c.src);
+     Bleu lilas (estSitu, dans la page) : situation tirée des annales, des partiels ou des pièges de fin de fiche, donc hors du cours. Le rouge passe devant. */
   let vue = null, rouge = false;
   const fond = () => { const c = deck[i], id = c && isFs() ? c.id : null; if(id !== vue){ vue = id; rouge = !!(id && mq[id]); } if(id && !mq[id]) rouge = false;
-    $('fs').classList.toggle('marq', rouge); $('fs').classList.toggle('situ', !!id && !rouge && horsCours(c)); };
+    $('fs').classList.toggle('marq', rouge); $('fs').classList.toggle('situ', !!id && !rouge && estSitu(c)); };
   /* ne change ni la note, ni la carte affichée, ni la taille de l'image */
   function marquer(){ const c = deck[i]; if(!c || !active()) return; if(mq[c.id]) delete mq[c.id]; else mq[c.id] = 1; garderM(); etatM(); fond(); }
   mb.addEventListener('click', () => { marquer(); const k = $('mntFocus'); if(k) k.focus({ preventScroll: true }); });
