@@ -2,7 +2,7 @@
 
 Ce document sert de mémoire. Une nouvelle conversation peut reprendre le travail en lisant ce fichier et `regle-flashcards.md` (même dossier).
 
-Dernière mise à jour : 26 décembre 2026 (nouveau design : voir `PASSATION.md`).
+Dernière mise à jour : 28 décembre 2026 (nouveau design : voir `PASSATION.md`).
 
 ## 1. Où sont les choses
 
@@ -36,6 +36,12 @@ Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans
 | 317 | Syndromes myéloprolifératifs | 40 | Sources | Nouvel item ; dont 2 pièges |
 | 320 | Myélome multiple | 49 | Sources | Refait ; dont 5 pièges |
 | Spécial hémato : ne pas confondre | Cartes transversales des 15 items d'hématologie | 47 | Sources | À sa demande : phénotypes et translocations dans le sens « marqueur ou anomalie → maladie », scores pronostiques avec leurs critères ; Placé comme « Essentiel » d'Hématologie (E-hemato) ; à tenir à jour si une fiche change |
+| 241 | Goitre, nodules, cancers thyroïdiens | 52 | Sources | Fait le 28/12/2026 ; dont 2 pièges ; + 1 carte-image |
+| 244 | Adénome hypophysaire | 61 | Sources | Nouvel item (28/12/2026) ; dont 3 pièges |
+| 223 | Dyslipidémies | 74 | Sources | Nouvel item (28/12/2026) ; dont 8 pièges ; rangé en Endocrinologie |
+| 250 | Dénutrition | 52 | Sources | Nouvel item (28/12/2026) ; dont 7 pièges ; sous-partie Nutrition |
+| 251 | Amaigrissement | 53 | Sources | Nouvel item (28/12/2026) ; dont 5 pièges ; sous-partie Nutrition |
+| Spécial endoc : ne pas confondre | Notions proches ou piégeuses, opposées deux à deux | 39 | Sources | E-endoc, « Essentiel » d'Endocrinologie. Cartes EN PLUS : ne jamais retirer des items ce qui y figure (demande explicite). Fiches 240 à 246, 255, 268, 124 |
 | Essentiel soins palliatifs | Socle commun aux items 139 à 143 | 65 | PDF | Version complète (pas la version raccourcie) |
 | 139 | Soins palliatifs : repères, organisation | 33 | PDF | Seulement ce qui est propre à l'item |
 | 140 | Soins palliatifs : accompagnement, éthique | 19 | PDF | idem |
@@ -48,6 +54,7 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 ## 3. Ce qui reste à faire
 
 - **Hématologie** : terminée le 25 décembre 2026 (212 à 217, 220, 275, 296, 315 à 320, et le paquet « Spécial hémato »).
+- **Endocrinologie** : 240, 242, 243, 246, 255 ont encore leurs anciennes cartes (fiches inchangées depuis le 25/12/2026) ; à refaire si elle le demande.
 - **312, 313, 314** (tumeurs du sein, du testicule, de la vessie) : cartes de cours à créer (images « À regarder » déjà en place), fiches dans Sources (ils étaient classés par erreur en hématologie).
 - **Autres items qui ont une fiche dans Sources** : à refaire matière par matière, à la demande.
 - **Items sans fiche dans Sources** (PDF à demander) : 28, 134 à 138, 229, 158, 333, 338, 339, 188, 203, 205, 209, 226, 359, 360, 321 à 327, 329, 330, 152, 154, 157, 170, Essentiel métabo.
@@ -87,5 +94,6 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - 319 (à vérifier dans la fiche) : LH « cancer le plus fréquent chez les moins de 40 ans » ; IPI noté « age adjusted » alors que la liste (avec âge et sites extra-ganglionnaires) est celle de l'IPI classique ; « 70 % » attribué à la forme scléronodulaire ; deux formulations de « E » (Ann Arbor), toutes deux gardées.
 - Hématologie, contradictions entre fiches ou dans une fiche : score de CIVD « > 5 » ou « ≥ 5 » (216, carte : ≥ 5) ; myélofibrose après TE ≥ 20 ans ou 10 à 20 ans (317) ; vaccin pneumocoque, deux schémas (275) ; IEC contre-indiqué toujours ou si déshydraté (320).
 - DRESS : tranché par l'utilisatrice, **2 à 6 semaines** sur toutes les cartes (la fiche 220 dit encore 9 à 15 jours : ne pas reprendre ce délai).
+- Endocrinologie, contradictions entre fiches : cortisol de 8 h qui élimine l'insuffisance corticotrope, > 135 ng/ml (244) ou > 180 ng/ml (245 ; retenu dans le Spécial endoc) ; antithyroïdiens et grossesse, contre-indiqués (241) ou faible dose possible (242) ; Bethesda 5-6, « lobectomie ou thyroïdectomie subtotale » (241) ; échographie du Hashimoto, homogène (241) ou hétérogène (243).
 - 213 : « PUVAthérapie » du nouveau-né ictérique dans la fiche, « photothérapie » sur la carte (seul écart volontaire).
 - BABA Infection : cinq situations de neutropénie fébrile ajoutées d'après la fiche 296 ; deux recoupent des cartes existantes avec une nuance.

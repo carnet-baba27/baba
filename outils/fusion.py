@@ -26,7 +26,7 @@ for p in paires:
         i=g or n+'-'+hashlib.md5(q.encode()).hexdigest()[:8]
         assert i not in ids,(n,k,'id en double',i); ids.add(i)
         res.append({'id':i,'q':q,'t':c.get('t','').strip(),'sec':c['sec'].strip(),'src':c['src'].strip(),'a':[[x[0],x[1].strip()] for x in a]})
-    assert neuf or res[0]['id']==it['cards'][0]['id'],(n,'la carte plan doit rester en premier')
+    assert neuf or all(c.get('img') or c.get('src')=='BABA Infection' for c in it['cards']) or res[0]['id']==it['cards'][0]['id'],(n,'la carte plan doit rester en premier')
     assert res[0]['sec'].lower().startswith('plan'),(n,'première carte : le plan')
     print(f"item {n} : {len(it['cards'])} -> {len(res)} cartes, {sum(1 for c in res if c['id'] in anc)} gardées, {len(set(c['sec'] for c in res))} parties")
     # les situations d'antibiothérapie (source « BABA Infection ») puis les cartes-images (ajout_images.py) restent à la fin de l'item
