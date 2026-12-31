@@ -11,9 +11,9 @@
 
 Règles : aucune fiche, aucune carte en clair, aucun mot de passe, ni nom ni adresse de l'utilisatrice dans le dépôt. Avant chaque push, vérifier avec `grep` que le mot de passe n'y est pas.
 
-## La tâche de chaque nuit (à recréer dans la nouvelle conversation, puis supprimer l'ancienne)
+## La tâche de chaque semaine (à recréer dans la nouvelle conversation, puis supprimer l'ancienne)
 
-Une seule tâche doit exister. Nom : « MAJ Flashcards EDN », chaque jour vers 4 h 45 (heure de Paris), dans la conversation tableau de bord. Ce qu'elle fait :
+Une seule tâche doit exister. Nom : « MAJ Flashcards EDN », chaque dimanche à 22 h 41 (heure de Paris ; chaque nuit jusqu’au 31/12/2026, réduit à sa demande pour consommer moins ; entre deux, seulement si elle le demande), dans la conversation tableau de bord. Ce qu'elle fait :
 
 1. Lire la version de l'artefact « Sensei » (ex-« Flashcards EDN »). `git pull --ff-only`. Si la version est celle de `outils/version_flashcards.txt` : s'arrêter, répondre en une ligne.
 2. Sinon, récupérer `index.html` de l'artefact dans un dossier de travail. **Images** : avec `list_files`, lister les fichiers `img/<empreinte>.jpg` de l'artefact ; récupérer, dans un dossier d'images hors du dépôt, seulement ceux qui n'ont pas encore leur `flashcards/img/<empreinte>.bin` dans le dépôt (les nouveaux). Pour cela, appeler `read_file` avec `paths` (jamais `path`, qui renvoie l'image dans la conversation au lieu de l'enregistrer), par lots d'au plus 32 fichiers et 4 Mo au total (environ 20 images par appel) ; copier chaque fichier enregistré sous `<dossier d'images>/<empreinte>.jpg` (c'est le client qui nomme les fichiers enregistrés) ; vérifier son sha256 avec celui que donne `list_files` ; ne pas ouvrir les images soi-même. Essayé le 25/12/2026 avec deux images : `paths` les enregistre bien (sous `…/artifact-files/<artefact>/img/<empreinte>.jpg`, sha256 identiques), mais le client les affiche aussi dans la conversation : ne récupérer que les nouvelles. Ne jamais mettre une image en clair dans le dépôt.
@@ -45,7 +45,7 @@ Une seule tâche doit exister. Nom : « MAJ Flashcards EDN », chaque jour vers 
 
 ## Tâche mensuelle : images de Sensei
 
-Tâche programmée « Images de Sensei », le premier dimanche du mois à 23 h 23 (heure de Paris), rattachée à la conversation tableau de bord ; la mise à jour de 4 h 45 suit. Choix de l'utilisatrice : la tâche est prenante, elle passe donc un dimanche, juste avant la réinitialisation de la limite hebdomadaire (lundi matin). Un cron ne sait pas dire « premier dimanche » : la tâche se réveille chaque dimanche et s'arrête en une ligne si le jour n'est pas entre 1 et 7. Travailler en économisant, sans workflow. À recréer si on change de conversation. Elle est différente de « Images du Dojo » (le 2, conversation neuve), qui ne s'occupe que du Dojo.
+Tâche programmée « Images de Sensei », le premier dimanche du mois à 23 h 23 (heure de Paris), rattachée à la conversation tableau de bord ; la mise à jour de l’application passe avant, à 22 h 41 ; ce passage-ci met donc l’application à jour lui-même (étape 7). Choix de l'utilisatrice : la tâche est prenante, elle passe donc un dimanche, juste avant la réinitialisation de la limite hebdomadaire (lundi matin). Un cron ne sait pas dire « premier dimanche » : la tâche se réveille chaque dimanche et s'arrête en une ligne si le jour n'est pas entre 1 et 7. Travailler en économisant, sans workflow. À recréer si on change de conversation. Elle est différente de « Images du Dojo » (le 2, conversation neuve), qui ne s'occupe que du Dojo.
 
 But : une figure de la banque **Iconographie EDN** va dans Sensei quand la rubrique « 📷 À regarder » d'une fiche (**Sources Fiches EDN**) la cite. Un collège sans fiche attend dans la banque (il sert déjà au Dojo) ; ce n'est pas une anomalie. Banque et fiches sont en lecture seule.
 
@@ -55,7 +55,7 @@ But : une figure de la banque **Iconographie EDN** va dans Sensei quand la rubri
 4. **Relire chaque image proposée, à l'œil** : l'image montre bien ce que dit la fiche ET la légende du livre. Réécrire la réponse `a` de `description.json` : le diagnostic d'abord, court, puis les signes de la fiche ; corriger les coquilles de la légende. Une phrase de fiche qui couvre plusieurs figures est à répartir (chaque carte ne garde que ce que son image montre). Légende et image en désaccord : décrire l'image et le dire. Fiche double (114-164) : choisir l'item (`items_possibles`). Item absent de Sensei : ajouter `nom`, `theme`, `sub` lus dans le Planning (collection `items`). Doute sur l'image ou l'item : ne pas l'ajouter, la lister. Une image à ne jamais mettre va dans `ecartees` de `liaison_images.json`.
 5. **Images sans numéro de figure** (imagerie, annales) signalées comme nouvelles : les rattacher par le diagnostic, selon « Iconographie : rattacher de nouvelles images », avec une seconde relecture ; les généralités restent dans la banque.
 6. **Ajouter et tester** : `ajout_images.py`, puis `maj_flashcards.sh` (« PRET A PUBLIER » obligatoire). Relancer le bilan sur la nouvelle page : il doit afficher 0 à ajouter (sauf douteuses).
-7. **Mettre à jour** l'artefact Sensei (page + nouvelles `img/*.jpg`, en partant de sa version actuelle), puis l'application comme la nuit (version, commit, push, vérification en ligne).
+7. **Mettre à jour** l'artefact Sensei (page + nouvelles `img/*.jpg`, en partant de sa version actuelle), puis l’application comme la tâche de chaque semaine (version, commit, push, vérification en ligne).
 8. **Noter** : `liaison_images.py fini <page finale> <fiches> <banque> <version fiches> <version banque>`, commit et push de `liaison_images.json`. Seulement si tout a réussi : sinon les anciennes versions restent, et le passage suivant recommence. Une carte retirée ensuite de Sensei ne revient pas.
 9. **Compte rendu** court : images ajoutées par item, figures citées mais absentes de la banque, douteuses, collèges en attente.
 
@@ -72,7 +72,7 @@ Envoyer un message (`send_message`) à la conversation tableau de bord, c'est-à
 
 ## Conversations de création de cartes
 
-Elles n'ont pas besoin du mot de passe : elles mettent les cartes dans l'artefact (méthode dans `SUIVI-FLASHCARDS.md`) et la tâche de nuit met l'application à jour. Elles tiennent `SUIVI-FLASHCARDS.md` à jour si elles peuvent pousser ; sinon elles donnent le texte à l'utilisatrice pour la conversation tableau de bord.
+Elles n'ont pas besoin du mot de passe : elles mettent les cartes dans l'artefact (méthode dans `SUIVI-FLASHCARDS.md`) et la tâche du dimanche soir met l’application à jour (plus tôt si l’utilisatrice le demande dans la conversation tableau de bord). Elles tiennent `SUIVI-FLASHCARDS.md` à jour si elles peuvent pousser ; sinon elles donnent le texte à l'utilisatrice pour la conversation tableau de bord.
 
 ### Iconographie : rattacher de nouvelles images (méthode, décembre 2026)
 

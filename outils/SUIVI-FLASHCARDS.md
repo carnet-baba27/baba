@@ -8,7 +8,7 @@ Dernière mise à jour : 28 décembre 2026 (nouveau design : voir `PASSATION.md`
 
 - **Cartes** : dans l'artefact « Sensei », ex-« Flashcards EDN » (page unique, les cartes sont dans le bloc `<script id="data">`).
 - **Fiches sources** : artefact « Sources Fiches EDN » (`sources/item-N.html`), sinon PDF fournis dans la conversation.
-- **Application** : ce dépôt, dossier `flashcards/` (version chiffrée). Mise à jour automatique chaque nuit à partir de l'artefact.
+- **Application** : ce dépôt, dossier `flashcards/` (version chiffrée). Mise à jour automatique chaque dimanche soir, ou à la demande, à partir de l'artefact.
 - **Règle de création des cartes** : `outils/regle-flashcards.md`. C'est la référence.
 - **Outils** : `fusion.py` (remplace ou ajoute les cartes d'un item dans la page), `controle.js` (contrôle des cartes), `maj_flashcards.sh` (tests + fabrication de l'application), `pdf2txt.py` (PDF de fiche → texte balisé : gras, vert, étoiles), `ajout_images.py` (cartes-images « À regarder » : voir « Iconographie » dans `PASSATION.md`), `design.py` (présentation actuelle, avec `page_sensei.html`). `iconographie.py`, `essentiel_ensemble.py`, `mise_en_page.py` et `antibio.py` datent de l'ancienne page : ne plus s'en servir.
 
