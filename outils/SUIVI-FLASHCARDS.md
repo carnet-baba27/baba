@@ -48,6 +48,12 @@ Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans
 | 356 | Appendicite | 42 | Sources | Nouvel item (02/01/2027) ; dont 4 pièges |
 | 269 | Douleurs abdominales aiguës | 101 | Sources | Nouvel item (02/01/2027) ; dont 9 pièges ; fiche très longue |
 | 272 | Ulcère gastrique et duodénal, gastrite | 54 | Sources | Nouvel item (02/01/2027) ; dont 5 pièges ; schémas d'éradication d'Helicobacter pylori gardés (molécules, durée), sans posologie ; sous-partie « Estomac et duodénum » |
+| 219 | Pathologie du fer | 53 | Sources | Nouvel item (02/01/2027) ; dont 5 pièges ; rangé en Hématologie |
+| 278 | Ictère | 64 | Sources | Nouvel item (02/01/2027) ; dont 6 pièges |
+| 36 | Contraception | 57 | Sources | Nouvel item (02/01/2027) ; dont 4 pièges ; sous-partie « Contraception, IVG et fertilité » |
+| 37 | IVG | 52 | Sources | Nouvel item (02/01/2027) ; dont 5 pièges |
+| 38 | Infertilité du couple | 47 | Sources | Nouvel item (02/01/2027) |
+| 39 | Assistance médicale à la procréation | 41 | Sources | Nouvel item (02/01/2027) ; dont 3 pièges |
 | Essentiel soins palliatifs | Socle commun aux items 139 à 143 | 65 | PDF | Version complète (pas la version raccourcie) |
 | 139 | Soins palliatifs : repères, organisation | 33 | PDF | Seulement ce qui est propre à l'item |
 | 140 | Soins palliatifs : accompagnement, éthique | 19 | PDF | idem |
@@ -102,5 +108,6 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - DRESS : tranché par l'utilisatrice, **2 à 6 semaines** sur toutes les cartes (la fiche 220 dit encore 9 à 15 jours : ne pas reprendre ce délai).
 - Endocrinologie, contradictions entre fiches : cortisol de 8 h qui élimine l'insuffisance corticotrope, > 135 ng/ml (244) ou > 180 ng/ml (245 ; retenu dans le Spécial endoc) ; antithyroïdiens et grossesse, contre-indiqués (241) ou faible dose possible (242) ; Bethesda 5-6, « lobectomie ou thyroïdectomie subtotale » (241) ; échographie du Hashimoto, homogène (241) ou hétérogène (243).
 - Digestif, contradictions dans les fiches : CRP de l'appendicite > 8 ou > 10 mg/L (356, carte : 8) ; retard de méconium > 48 h ou > 24 h (354) ; AINS après ulcère « interdits même avec IPP » ou IPP préventif si arrêt impossible (272) ; SIRS à 38,3 °C (357) ou 38 °C (358) ; invagination 2 mois à 2 ans ou 10-18 mois (269).
+- Fiches 219, 278, 36 à 39, points douteux : 219 « TCMH < 32 % » (unité), insuffisance surrénale centrale ou périphérique dans l'hémochromatose ; 278 Gilbert classé dans les hépatites cholestatiques ; 36 tabac après 35 ans en contre-indication relative ou absolue, cyprotérone « à activité androgénique », oubli de désogestrel 6 h ou 12 h ; 38 « TESE non réalisée si AZFc » (classiquement AZFa et AZFb), tératospermie « > 30 % ».
 - 213 : « PUVAthérapie » du nouveau-né ictérique dans la fiche, « photothérapie » sur la carte (seul écart volontaire).
 - BABA Infection : cinq situations de neutropénie fébrile ajoutées d'après la fiche 296 ; deux recoupent des cartes existantes avec une nuance.
