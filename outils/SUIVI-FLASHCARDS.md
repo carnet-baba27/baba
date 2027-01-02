@@ -2,7 +2,7 @@
 
 Ce document sert de mémoire. Une nouvelle conversation peut reprendre le travail en lisant ce fichier et `regle-flashcards.md` (même dossier).
 
-Dernière mise à jour : 28 décembre 2026 (nouveau design : voir `PASSATION.md`).
+Dernière mise à jour : 2 janvier 2027 (nouveau design : voir `PASSATION.md`).
 
 ## 1. Où sont les choses
 
@@ -42,6 +42,12 @@ Aucune fiche, aucune carte en clair et aucun mot de passe ne doivent entrer dans
 | 250 | Dénutrition | 52 | Sources | Nouvel item (28/12/2026) ; dont 7 pièges ; sous-partie Nutrition |
 | 251 | Amaigrissement | 53 | Sources | Nouvel item (28/12/2026) ; dont 5 pièges ; sous-partie Nutrition |
 | Spécial endoc : ne pas confondre | Notions proches ou piégeuses, opposées deux à deux | 39 | Sources | E-endoc, « Essentiel » d'Endocrinologie. Cartes EN PLUS : ne jamais retirer des items ce qui y figure (demande explicite). Fiches 240 à 246, 255, 268, 124 |
+| 357 | Péritonite aiguë | 36 | Sources | Refait le 02/01/2027 (fiche modifiée) ; dont 2 pièges ; + 6 situations d'antibiothérapie et 2 images gardées |
+| 358 | Pancréatite aiguë | 42 | Sources | Refait le 02/01/2027 (fiche modifiée) ; dont 3 pièges |
+| 354 | Syndrome occlusif | 59 | Sources | Nouveau (02/01/2027) ; dont 5 pièges |
+| 356 | Appendicite | 42 | Sources | Nouvel item (02/01/2027) ; dont 4 pièges |
+| 269 | Douleurs abdominales aiguës | 101 | Sources | Nouvel item (02/01/2027) ; dont 9 pièges ; fiche très longue |
+| 272 | Ulcère gastrique et duodénal, gastrite | 54 | Sources | Nouvel item (02/01/2027) ; dont 5 pièges ; schémas d'éradication d'Helicobacter pylori gardés (molécules, durée), sans posologie ; sous-partie « Estomac et duodénum » |
 | Essentiel soins palliatifs | Socle commun aux items 139 à 143 | 65 | PDF | Version complète (pas la version raccourcie) |
 | 139 | Soins palliatifs : repères, organisation | 33 | PDF | Seulement ce qui est propre à l'item |
 | 140 | Soins palliatifs : accompagnement, éthique | 19 | PDF | idem |
@@ -95,5 +101,6 @@ Tous les autres items ont encore leurs anciennes cartes (ancienne méthode).
 - Hématologie, contradictions entre fiches ou dans une fiche : score de CIVD « > 5 » ou « ≥ 5 » (216, carte : ≥ 5) ; myélofibrose après TE ≥ 20 ans ou 10 à 20 ans (317) ; vaccin pneumocoque, deux schémas (275) ; IEC contre-indiqué toujours ou si déshydraté (320).
 - DRESS : tranché par l'utilisatrice, **2 à 6 semaines** sur toutes les cartes (la fiche 220 dit encore 9 à 15 jours : ne pas reprendre ce délai).
 - Endocrinologie, contradictions entre fiches : cortisol de 8 h qui élimine l'insuffisance corticotrope, > 135 ng/ml (244) ou > 180 ng/ml (245 ; retenu dans le Spécial endoc) ; antithyroïdiens et grossesse, contre-indiqués (241) ou faible dose possible (242) ; Bethesda 5-6, « lobectomie ou thyroïdectomie subtotale » (241) ; échographie du Hashimoto, homogène (241) ou hétérogène (243).
+- Digestif, contradictions dans les fiches : CRP de l'appendicite > 8 ou > 10 mg/L (356, carte : 8) ; retard de méconium > 48 h ou > 24 h (354) ; AINS après ulcère « interdits même avec IPP » ou IPP préventif si arrêt impossible (272) ; SIRS à 38,3 °C (357) ou 38 °C (358) ; invagination 2 mois à 2 ans ou 10-18 mois (269).
 - 213 : « PUVAthérapie » du nouveau-né ictérique dans la fiche, « photothérapie » sur la carte (seul écart volontaire).
 - BABA Infection : cinq situations de neutropénie fébrile ajoutées d'après la fiche 296 ; deux recoupent des cartes existantes avec une nuance.
